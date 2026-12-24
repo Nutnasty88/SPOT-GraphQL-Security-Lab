@@ -1,0 +1,60 @@
+
+Viewer: alice
+{
+  "data": {
+    "workouts": [
+      {
+        "activity": "Running",
+        "visibility": "public"
+      },
+      {
+        "activity": "Cycling",
+        "visibility": "friends"
+      },
+      {
+        "activity": "Strength training",
+        "visibility": "private"
+      }
+    ]
+  }
+}
+
+Viewer: bob
+{
+  "data": {
+    "workouts": [
+      {
+        "activity": "Running",
+        "visibility": "public"
+      },
+      {
+        "activity": "Cycling",
+        "visibility": "friends"
+      }
+    ]
+  }
+}
+
+Viewer: charlie
+{
+  "data": {
+    "workouts": [
+      {
+        "activity": "Running",
+        "visibility": "public"
+      }
+    ]
+  }
+}
+
+Viewer: None
+{
+  "data": {
+    "workouts": [
+      {
+        "activity": "Running",
+        "visibility": "public"
+      }
+    ]
+  }
+}

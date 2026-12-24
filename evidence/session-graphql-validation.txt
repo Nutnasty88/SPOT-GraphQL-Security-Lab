@@ -1,0 +1,53 @@
+
+VALID SESSION:
+{
+  "data": {
+    "me": {
+      "username": "alice"
+    }
+  }
+}
+
+REVOKED SESSION:
+{
+  "data": {
+    "me": null
+  },
+  "errors": [
+    {
+      "message": "Authentication required",
+      "locations": [
+        {
+          "line": 1,
+          "column": 3
+        }
+      ],
+      "path": [
+        "me"
+      ]
+    }
+  ]
+}
+
+ANONYMOUS SESSION:
+{
+  "data": {
+    "me": null
+  },
+  "errors": [
+    {
+      "message": "Authentication required",
+      "locations": [
+        {
+          "line": 1,
+          "column": 3
+        }
+      ],
+      "path": [
+        "me"
+      ]
+    }
+  ]
+}
+
+3/3 GraphQL session checks passed

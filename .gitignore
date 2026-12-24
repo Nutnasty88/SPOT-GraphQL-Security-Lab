@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.bak
+.env
+.env.*
+*.key
+*.pem
+*.log
+burp-projects/

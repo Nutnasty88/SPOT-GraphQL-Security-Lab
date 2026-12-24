@@ -1,0 +1,10 @@
+{
+  "data": {
+    "changeVisibility": {
+      "activity": "Running",
+      "visibility": "private"
+    }
+  }
+}
+
+PASS: Secure mutation completed

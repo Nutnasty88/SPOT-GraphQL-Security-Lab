@@ -1,0 +1,6 @@
+Request failed: reference=1f24a5e36a3b4cecb2d68be9d879bea6 category=PermissionError
+PASS: Authenticated record access
+PASS: Authorized privacy update
+PASS: Revoked session denied
+
+3/3 security core checks passed

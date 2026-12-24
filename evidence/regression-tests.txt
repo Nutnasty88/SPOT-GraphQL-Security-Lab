@@ -1,0 +1,9 @@
+test_anonymous_private (test_privacy_policy.PrivacyTests.test_anonymous_private) ... ok
+test_friend_removed (test_privacy_policy.PrivacyTests.test_friend_removed) ... ok
+test_public_to_private (test_privacy_policy.PrivacyTests.test_public_to_private) ... ok
+test_unknown_visibility (test_privacy_policy.PrivacyTests.test_unknown_visibility) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

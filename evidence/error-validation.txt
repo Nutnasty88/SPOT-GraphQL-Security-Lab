@@ -1,0 +1,8 @@
+Request failed: reference=3fa1920e709d43bdbc5ba6580a3aee17 category=PermissionError
+Request failed: reference=48a381a053b74a868d4b3f31abee0f4c category=ValueError
+Request failed: reference=5af05683b8bb4d089f90e44113c6bb7f category=RuntimeError
+PASS: Access denied
+PASS: Invalid request
+PASS: Internal server error
+
+3/3 error sanitization checks passed

@@ -1,0 +1,14 @@
+Request failed: reference=df1727e7b64f4f2b88ed06f3b50e5aa2 category=RuntimeError
+{
+  "data": {
+    "demo": null
+  },
+  "errors": [
+    {
+      "message": "Internal server error",
+      "reference": "df1727e7b64f4f2b88ed06f3b50e5aa2"
+    }
+  ]
+}
+
+PASS: GraphQL internal error sanitized

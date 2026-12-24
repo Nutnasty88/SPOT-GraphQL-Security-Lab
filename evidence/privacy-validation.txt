@@ -1,0 +1,41 @@
+
+Identity: alice
+{
+  "data": {
+    "me": {
+      "name": "Alice",
+      "privacy": "private"
+    }
+  }
+}
+
+Identity: bob
+{
+  "data": {
+    "me": {
+      "name": "Bob",
+      "privacy": "private"
+    }
+  }
+}
+
+Identity: None
+{
+  "data": {
+    "me": null
+  },
+  "errors": [
+    {
+      "message": "Authentication required",
+      "locations": [
+        {
+          "line": 1,
+          "column": 3
+        }
+      ],
+      "path": [
+        "me"
+      ]
+    }
+  ]
+}
