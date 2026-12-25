@@ -1,6 +1,14 @@
-from graphql import build_schema, graphql_sync
+from graphql import (
+    build_schema,
+    execute_sync,
+    validate,
+    ExecutionResult,
+    GraphQLError
+)
+from query_limits import prepare_document
 from graphql_errors import SafeGraphQLError, sanitize_result
 from safe_errors import format_error
+from audit_log import record_event, record_error
 
 
 schema = build_schema("""
@@ -43,8 +51,10 @@ def resolve_me(root, info):
 
     if user is None:
         error = format_error(PermissionError())
+        record_error("profile_access", error)
         raise SafeGraphQLError(error)
 
+    record_event("profile_access", "allowed")
     return {"username": user}
 
 
@@ -56,9 +66,11 @@ def resolve_record(root, info, recordId):
 
     if "error" in result:
         error = result["error"]
+        record_error("record_read", error)
 
         raise SafeGraphQLError(error)
 
+    record_event("record_read", "allowed")
     return result["data"]
 
 
@@ -76,9 +88,11 @@ def resolve_change_visibility(
 
     if "error" in result:
         error = result["error"]
+        record_error("visibility_change", error)
 
         raise SafeGraphQLError(error)
 
+    record_event("visibility_change", "allowed")
     return result["data"]
 
 
@@ -91,9 +105,25 @@ schema.query_type.fields["record"].resolve = resolve_record
 
 
 def execute_query(core, query, token=None):
-    result = graphql_sync(
+    try:
+        document = prepare_document(query)
+    except (GraphQLError, RecursionError, UnicodeError):
+        return sanitize_result(
+            ExecutionResult(
+                errors=[GraphQLError("Invalid request")]
+            )
+        )
+
+    errors = validate(schema, document)
+
+    if errors:
+        return sanitize_result(
+            ExecutionResult(errors=errors)
+        )
+
+    result = execute_sync(
         schema,
-        query,
+        document,
         root_value={
             "health": "ok",
             "service": "SPOT GraphQL Lab"

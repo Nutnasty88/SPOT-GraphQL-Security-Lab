@@ -3,9 +3,17 @@ from graphql_api import execute_query
 from security_core import SecurityCore
 from safe_errors import format_error
 import json
+import math
+import logging
+
+DEFAULT_CONNECTION_TIMEOUT = 5.0
 
 
 class Handler(BaseHTTPRequestHandler):
+
+    def setup(self):
+        self.timeout = self.server.connection_timeout
+        super().setup()
 
     def send_json_response(self, status, payload, close=False):
         body = json.dumps(payload).encode("utf-8")
@@ -144,13 +152,29 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, KeyError, TypeError):
             self.send_api_error(400)
 
-def create_server(port=8766, core=None):
+def create_server(
+    port=8766,
+    core=None,
+    connection_timeout=DEFAULT_CONNECTION_TIMEOUT
+):
+    if (
+        isinstance(connection_timeout, bool)
+        or not isinstance(connection_timeout, (int, float))
+        or not math.isfinite(connection_timeout)
+        or connection_timeout <= 0
+    ):
+        raise ValueError("Invalid connection timeout")
     server = HTTPServer(("127.0.0.1", port), Handler)
+    server.connection_timeout = connection_timeout
     server.core = SecurityCore() if core is None else core
     return server
 
 
 def main():
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(message)s"
+    )
     with create_server() as server:
         print("SPOT GraphQL Lab: http://127.0.0.1:8766/graphql")
         server.serve_forever()

@@ -1,0 +1,259 @@
+test_allowed_mutation_event (test_audit_log.AuditLogTests.test_allowed_mutation_event) ... ok
+test_allowed_profile_confidentiality (test_audit_log.AuditLogTests.test_allowed_profile_confidentiality) ... ok
+test_allowed_record_event (test_audit_log.AuditLogTests.test_allowed_record_event) ... ok
+test_denied_mutation_event (test_audit_log.AuditLogTests.test_denied_mutation_event) ... Request failed: reference=10228ba0fa92422aa28339ccf2b5043d category=PermissionError
+ok
+test_denied_profile_reference_correlation (test_audit_log.AuditLogTests.test_denied_profile_reference_correlation) ... Request failed: reference=335d671c0d7a4b5595b1845ad48a4f79 category=PermissionError
+ok
+test_denied_record_event (test_audit_log.AuditLogTests.test_denied_record_event) ... Request failed: reference=baf5bb9c8dae49bf89b84f0dffd8d01a category=PermissionError
+ok
+test_invalid_event_rejected (test_audit_log.AuditLogTests.test_invalid_event_rejected) ... ok
+test_invalid_outcome_rejected (test_audit_log.AuditLogTests.test_invalid_outcome_rejected) ... ok
+test_invalid_reference_rejected (test_audit_log.AuditLogTests.test_invalid_reference_rejected) ... ok
+test_utc_timestamp (test_audit_log.AuditLogTests.test_utc_timestamp) ... ok
+test_custom_timeout (test_connection_timeout.ConnectionTimeoutTests.test_custom_timeout) ... ok
+test_default_timeout (test_connection_timeout.ConnectionTimeoutTests.test_default_timeout) ... ok
+test_invalid_timeout_type_rejected (test_connection_timeout.ConnectionTimeoutTests.test_invalid_timeout_type_rejected) ... ok
+test_nonfinite_timeout_rejected (test_connection_timeout.ConnectionTimeoutTests.test_nonfinite_timeout_rejected) ... ok
+test_nonpositive_timeout_rejected (test_connection_timeout.ConnectionTimeoutTests.test_nonpositive_timeout_rejected) ... ok
+test_timeout_applied_to_socket (test_connection_timeout.ConnectionTimeoutTests.test_timeout_applied_to_socket) ... ok
+test_activity_preserved (test_data_integrity.DataIntegrityTests.test_activity_preserved) ... ok
+test_anonymous_denied (test_data_integrity.DataIntegrityTests.test_anonymous_denied) ... ok
+test_invalid_visibility (test_data_integrity.DataIntegrityTests.test_invalid_visibility) ... ok
+test_non_owner_denied (test_data_integrity.DataIntegrityTests.test_non_owner_denied) ... ok
+test_original_preserved (test_data_integrity.DataIntegrityTests.test_original_preserved) ... ok
+test_owner_update (test_data_integrity.DataIntegrityTests.test_owner_update) ... ok
+test_ownership_preserved (test_data_integrity.DataIntegrityTests.test_ownership_preserved) ... ok
+test_anonymous_profile_denied (test_graphql_api.GraphQLAPITests.test_anonymous_profile_denied) ... Request failed: reference=b30908eb0a7f4bfebec9068b563ae5cd category=PermissionError
+ok
+test_authenticated_profile (test_graphql_api.GraphQLAPITests.test_authenticated_profile) ... ok
+test_public_health_query (test_graphql_api.GraphQLAPITests.test_public_health_query) ... ok
+test_revoked_session_denied (test_graphql_api.GraphQLAPITests.test_revoked_session_denied) ... Request failed: reference=4f693ea6492546c8b1b0946612b85b33 category=PermissionError
+ok
+test_access_denial_preserved (test_graphql_errors.GraphQLErrorTests.test_access_denial_preserved) ... Request failed: reference=6c244ce02de04c1b98ba3c858c02307c category=PermissionError
+ok
+test_error_reference_present (test_graphql_errors.GraphQLErrorTests.test_error_reference_present) ... Request failed: reference=878ccb86088f44e4a712fa2e406677ac category=PermissionError
+ok
+test_error_references_unique (test_graphql_errors.GraphQLErrorTests.test_error_references_unique) ... Request failed: reference=1d18f63e92d84079af7bbc104f4d7503 category=PermissionError
+Request failed: reference=267b0ecf70ff4759beacc73adb01c192 category=PermissionError
+ok
+test_internal_exception_sanitized (test_graphql_errors.GraphQLErrorTests.test_internal_exception_sanitized) ... Request failed: reference=f0e977109f794058892d542b156480ae category=RuntimeError
+ok
+test_partial_data_and_error_path_preserved (test_graphql_errors.GraphQLErrorTests.test_partial_data_and_error_path_preserved) ... Request failed: reference=5bb3218c961941cfa61182e476f8d28a category=PermissionError
+ok
+test_success_response_preserved (test_graphql_errors.GraphQLErrorTests.test_success_response_preserved) ... ok
+test_syntax_error_sanitized (test_graphql_errors.GraphQLErrorTests.test_syntax_error_sanitized) ... Request failed: reference=23d8299365b84932b6273e709058d54b category=ValueError
+ok
+test_validation_error_sanitized (test_graphql_errors.GraphQLErrorTests.test_validation_error_sanitized) ... Request failed: reference=5334d92e5a804731adffe759d3ed17aa category=ValueError
+ok
+test_bad_request_json (test_http_responses.HTTPResponseTests.test_bad_request_json) ... Request failed: reference=d1b97e4747294ffc8d96a1172472026b category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 400 -
+ok
+test_body_limit_json (test_http_responses.HTTPResponseTests.test_body_limit_json) ... Request failed: reference=1518aa066bf14fe0aacae05f71aa0c11 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 413 -
+ok
+test_error_connection_closed (test_http_responses.HTTPResponseTests.test_error_connection_closed) ... Request failed: reference=9517292e331b4dbf94b154d3cb313735 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 400 -
+ok
+test_error_reference_unique (test_http_responses.HTTPResponseTests.test_error_reference_unique) ... Request failed: reference=651cc1c192da4047810f337a82a1cef4 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 400 -
+Request failed: reference=3864c02e16aa4dc6ace2fb6e848ce3c5 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 400 -
+ok
+test_not_found_json (test_http_responses.HTTPResponseTests.test_not_found_json) ... Request failed: reference=ba5dabc640d54a37a1a869809a36df66 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /unknown HTTP/1.1" 404 -
+ok
+test_success_cache_disabled (test_http_responses.HTTPResponseTests.test_success_cache_disabled) ... 127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_success_json_response (test_http_responses.HTTPResponseTests.test_success_json_response) ... 127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_unsupported_media_json (test_http_responses.HTTPResponseTests.test_unsupported_media_json) ... Request failed: reference=cd921aa23d5f4d9685e8842fbbbe9433 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 415 -
+ok
+test_anonymous_profile_denied (test_http_server.HTTPServerTests.test_anonymous_profile_denied) ... Request failed: reference=be0cac4ceb3d4a0887f800424d132397 category=PermissionError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_authenticated_profile (test_http_server.HTTPServerTests.test_authenticated_profile) ... 127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_health_query (test_http_server.HTTPServerTests.test_health_query) ... 127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_malformed_authorization_denied (test_http_server.HTTPServerTests.test_malformed_authorization_denied) ... Request failed: reference=2c414e71898848ca871da5d41cc2a075 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 400 -
+ok
+test_mutation_expired_denied (test_http_server.HTTPServerTests.test_mutation_expired_denied) ... Request failed: reference=571fa22887b746178e73cb670ff4a6a7 category=PermissionError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_mutation_invalid_visibility (test_http_server.HTTPServerTests.test_mutation_invalid_visibility) ... Request failed: reference=3781adf4b7ed405f8d68810112c548b0 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_mutation_owner_allowed (test_http_server.HTTPServerTests.test_mutation_owner_allowed) ... 127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_mutation_read_policy_transition (test_http_server.HTTPServerTests.test_mutation_read_policy_transition) ... 127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+Request failed: reference=106b8258ee9c47adb608ea04dbca5e41 category=PermissionError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_mutation_revoked_denied (test_http_server.HTTPServerTests.test_mutation_revoked_denied) ... Request failed: reference=6e6c10bbb85348d0887f65013fe705f1 category=PermissionError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_mutation_unauthorized_denied (test_http_server.HTTPServerTests.test_mutation_unauthorized_denied) ... Request failed: reference=3b03052017a1422e9068283d83cfbbcc category=PermissionError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+Request failed: reference=5e05fb4168204ff389e3b5a6154b97e1 category=PermissionError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_record_anonymous_public (test_http_server.HTTPServerTests.test_record_anonymous_public) ... 127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_record_expired_session_denied (test_http_server.HTTPServerTests.test_record_expired_session_denied) ... Request failed: reference=3e6de71b992745e0b3e5bd57796a458b category=PermissionError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_record_friends_policy (test_http_server.HTTPServerTests.test_record_friends_policy) ... 127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+Request failed: reference=d6c4a36546cc480caded46541ec609be category=PermissionError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_record_owner_access (test_http_server.HTTPServerTests.test_record_owner_access) ... 127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_record_private_denials (test_http_server.HTTPServerTests.test_record_private_denials) ... Request failed: reference=a8ae1ebde761460aaf8d93c24be97088 category=PermissionError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+Request failed: reference=f6d736d63f86461f9fdc47099a723ac0 category=PermissionError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_record_revoked_session_denied (test_http_server.HTTPServerTests.test_record_revoked_session_denied) ... Request failed: reference=2227ad47fab54582b6238b05f9bd0c69 category=PermissionError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_revoked_session_denied (test_http_server.HTTPServerTests.test_revoked_session_denied) ... Request failed: reference=c768c6a8e515426ab415036d7b0f6583 category=PermissionError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_service_query (test_http_server.HTTPServerTests.test_service_query) ... 127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_unknown_route (test_http_server.HTTPServerTests.test_unknown_route) ... Request failed: reference=3a5fb77d9b184a78b779ca83cec00a3d category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /unknown HTTP/1.1" 404 -
+ok
+test_anonymous_mutation_denied (test_mutation_authorization.MutationAuthorizationTests.test_anonymous_mutation_denied) ... Request failed: reference=53837ebf76234105a573be12834c9459 category=PermissionError
+ok
+test_expired_session_mutation_denied (test_mutation_authorization.MutationAuthorizationTests.test_expired_session_mutation_denied) ... Request failed: reference=1ead3895b5be411487874a0b074afaff category=PermissionError
+ok
+test_invalid_visibility_rejected (test_mutation_authorization.MutationAuthorizationTests.test_invalid_visibility_rejected) ... Request failed: reference=e266f66e10d84a5eabb3cf177acd1994 category=ValueError
+ok
+test_mutation_updates_read_policy (test_mutation_authorization.MutationAuthorizationTests.test_mutation_updates_read_policy) ... Request failed: reference=ebe17afe2eec45378818a0ab280180b5 category=PermissionError
+ok
+test_non_owner_mutation_denied (test_mutation_authorization.MutationAuthorizationTests.test_non_owner_mutation_denied) ... Request failed: reference=1937e7b8666549cc9908cbefa7da0593 category=PermissionError
+ok
+test_owner_and_activity_preserved (test_mutation_authorization.MutationAuthorizationTests.test_owner_and_activity_preserved) ... ok
+test_owner_mutation_allowed (test_mutation_authorization.MutationAuthorizationTests.test_owner_mutation_allowed) ... ok
+test_revoked_session_mutation_denied (test_mutation_authorization.MutationAuthorizationTests.test_revoked_session_mutation_denied) ... Request failed: reference=6e3f47dc05644a43927d6acf7a826312 category=PermissionError
+ok
+test_anonymous_private (test_privacy_policy.PrivacyTests.test_anonymous_private) ... ok
+test_friend_removed (test_privacy_policy.PrivacyTests.test_friend_removed) ... ok
+test_public_to_private (test_privacy_policy.PrivacyTests.test_public_to_private) ... ok
+test_unknown_visibility (test_privacy_policy.PrivacyTests.test_unknown_visibility) ... ok
+test_above_byte_limit_rejected (test_query_limits.QueryLimitTests.test_above_byte_limit_rejected) ... ok
+test_depth_budget (test_query_limits.QueryLimitTests.test_depth_budget) ... ok
+test_exact_byte_limit_allowed (test_query_limits.QueryLimitTests.test_exact_byte_limit_allowed) ... ok
+test_field_budget (test_query_limits.QueryLimitTests.test_field_budget) ... ok
+test_fragments_rejected (test_query_limits.QueryLimitTests.test_fragments_rejected) ... ok
+test_multiple_operations_rejected (test_query_limits.QueryLimitTests.test_multiple_operations_rejected) ... ok
+test_normal_query_allowed (test_query_limits.QueryLimitTests.test_normal_query_allowed) ... ok
+test_parser_token_budget (test_query_limits.QueryLimitTests.test_parser_token_budget) ... ok
+test_rejected_mutation_preserves_record (test_query_limits.QueryLimitTests.test_rejected_mutation_preserves_record) ... Request failed: reference=d4a7a35e430c495a8dafa260bd6df6c4 category=ValueError
+ok
+test_rejected_query_does_not_execute_resolver (test_query_limits.QueryLimitTests.test_rejected_query_does_not_execute_resolver) ... Request failed: reference=233735669a4a4ca2a6781a42fedf8c74 category=ValueError
+ok
+test_anonymous_private_record_denied (test_record_authorization.RecordAuthorizationTests.test_anonymous_private_record_denied) ... Request failed: reference=c42c1506ab3d42ed84fdc3b6b44e8d8e category=PermissionError
+ok
+test_anonymous_public_record_allowed (test_record_authorization.RecordAuthorizationTests.test_anonymous_public_record_allowed) ... ok
+test_expired_session_public_record_denied (test_record_authorization.RecordAuthorizationTests.test_expired_session_public_record_denied) ... Request failed: reference=6e515c7832344b34bd09cbb38b2db080 category=PermissionError
+ok
+test_friend_record_allowed (test_record_authorization.RecordAuthorizationTests.test_friend_record_allowed) ... ok
+test_non_friend_record_denied (test_record_authorization.RecordAuthorizationTests.test_non_friend_record_denied) ... Request failed: reference=7004087654e14ef5b992d1cc28e7cea3 category=PermissionError
+ok
+test_non_owner_private_record_denied (test_record_authorization.RecordAuthorizationTests.test_non_owner_private_record_denied) ... Request failed: reference=2921f3dcbfd64693a01c5b9a8b0365e1 category=PermissionError
+ok
+test_owner_private_record (test_record_authorization.RecordAuthorizationTests.test_owner_private_record) ... ok
+test_revoked_session_public_record_denied (test_record_authorization.RecordAuthorizationTests.test_revoked_session_public_record_denied) ... Request failed: reference=c6b817ae72a4459093133cd9890297f8 category=PermissionError
+ok
+test_above_body_limit_rejected (test_request_validation.RequestValidationTests.test_above_body_limit_rejected) ... Request failed: reference=f2b86158a64c418ca40e46ddc68ba3ce category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 413 -
+ok
+test_empty_body_rejected (test_request_validation.RequestValidationTests.test_empty_body_rejected) ... Request failed: reference=bfddd077054d4d5b9e43966713578906 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 400 -
+ok
+test_exact_body_limit_allowed (test_request_validation.RequestValidationTests.test_exact_body_limit_allowed) ... 127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_http_error_access_denial (test_request_validation.RequestValidationTests.test_http_error_access_denial) ... Request failed: reference=50c7d329f9814027bb93abc39e0706d9 category=PermissionError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_http_error_internal_sanitized (test_request_validation.RequestValidationTests.test_http_error_internal_sanitized) ... Request failed: reference=1e4d8873612a4b268a929d066c424295 category=RuntimeError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_http_error_partial_data_preserved (test_request_validation.RequestValidationTests.test_http_error_partial_data_preserved) ... Request failed: reference=c4b77dc3048042a1b374edc4c8ac25a4 category=PermissionError
+127.0.0.1 - - [25/Dec/2026 12:17:43] "POST /graphql HTTP/1.1" 200 -
+ok
+test_http_error_validation_sanitized (test_request_validation.RequestValidationTests.test_http_error_validation_sanitized) ... Request failed: reference=54027add678a40fbbb365ffa45baeb16 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:44] "POST /graphql HTTP/1.1" 200 -
+Request failed: reference=ceff700db91f4c43b32a2d35809620e3 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:44] "POST /graphql HTTP/1.1" 200 -
+ok
+test_invalid_json_rejected (test_request_validation.RequestValidationTests.test_invalid_json_rejected) ... Request failed: reference=335004f6c0c9476383113cdf731e2eaf category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:44] "POST /graphql HTTP/1.1" 400 -
+ok
+test_invalid_query_type_rejected (test_request_validation.RequestValidationTests.test_invalid_query_type_rejected) ... Request failed: reference=6ec5b8126f84409fb328305ef3dc1ed2 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:44] "POST /graphql HTTP/1.1" 400 -
+Request failed: reference=f910784bde0b4c7f8643c85895a4211c category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:44] "POST /graphql HTTP/1.1" 400 -
+Request failed: reference=035a2fc592b648e4ba65fa74bc318d05 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:44] "POST /graphql HTTP/1.1" 400 -
+Request failed: reference=fe09035ab4c743d9ab1d0d8d66f88921 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:44] "POST /graphql HTTP/1.1" 400 -
+ok
+test_invalid_utf8_rejected (test_request_validation.RequestValidationTests.test_invalid_utf8_rejected) ... Request failed: reference=1f030f9b23e946009a78cf59d16a85ac category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:44] "POST /graphql HTTP/1.1" 400 -
+ok
+test_missing_query_rejected (test_request_validation.RequestValidationTests.test_missing_query_rejected) ... Request failed: reference=222f9c8203ec4c10be84f2697f4634d6 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:44] "POST /graphql HTTP/1.1" 400 -
+ok
+test_non_object_json_rejected (test_request_validation.RequestValidationTests.test_non_object_json_rejected) ... Request failed: reference=df2bceff9daf4880bcc97c2b5d91976a category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:44] "POST /graphql HTTP/1.1" 400 -
+ok
+test_unsupported_content_type_rejected (test_request_validation.RequestValidationTests.test_unsupported_content_type_rejected) ... Request failed: reference=a5568ada5d50491cb09d11f16edfe9d9 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:44] "POST /graphql HTTP/1.1" 415 -
+Request failed: reference=ffede837767745b4bfb723add7c8fcb6 category=ValueError
+127.0.0.1 - - [25/Dec/2026 12:17:44] "POST /graphql HTTP/1.1" 415 -
+ok
+test_valid_json_request (test_request_validation.RequestValidationTests.test_valid_json_request) ... 127.0.0.1 - - [25/Dec/2026 12:17:44] "POST /graphql HTTP/1.1" 200 -
+ok
+test_internal_error (test_safe_errors.SafeErrorTests.test_internal_error) ... Request failed: reference=ccc13864baca49068dfc4130edeecc41 category=RuntimeError
+ok
+test_permission_error (test_safe_errors.SafeErrorTests.test_permission_error) ... Request failed: reference=e3e140814c414655bfa95c91f586a09c category=PermissionError
+ok
+test_response_fields (test_safe_errors.SafeErrorTests.test_response_fields) ... Request failed: reference=2f87405f9832489d82decd34a89a1851 category=RuntimeError
+ok
+test_sensitive_details_removed (test_safe_errors.SafeErrorTests.test_sensitive_details_removed) ... Request failed: reference=ca9f71e9dcd74a76b203a5fafa2adce0 category=RuntimeError
+ok
+test_unique_references (test_safe_errors.SafeErrorTests.test_unique_references) ... Request failed: reference=5faf84d21c2b4917b71b6c53b0ca391b category=RuntimeError
+Request failed: reference=11bd3a208de548b99564cbe58ebd2e62 category=RuntimeError
+ok
+test_validation_error (test_safe_errors.SafeErrorTests.test_validation_error) ... Request failed: reference=72d00f4e80df4da4a5e98b29ee7ae7a7 category=ValueError
+ok
+test_authorized_visibility_change (test_security_core.SecurityCoreTests.test_authorized_visibility_change) ... ok
+test_denied_update_preserves_record (test_security_core.SecurityCoreTests.test_denied_update_preserves_record) ... Request failed: reference=1598fab56c7740659a81116a6a9dbda4 category=PermissionError
+ok
+test_friend_visibility (test_security_core.SecurityCoreTests.test_friend_visibility) ... ok
+test_owner_read (test_security_core.SecurityCoreTests.test_owner_read) ... ok
+test_private_record_protected (test_security_core.SecurityCoreTests.test_private_record_protected) ... Request failed: reference=7292d4f07bab40f7b466f11ded607e6a category=PermissionError
+ok
+test_revoked_session (test_security_core.SecurityCoreTests.test_revoked_session) ... Request failed: reference=369c8f41ae454a4cb53e54b56e786d09 category=PermissionError
+ok
+test_empty_token (test_session_manager.SessionTests.test_empty_token) ... ok
+test_expired_session (test_session_manager.SessionTests.test_expired_session) ... ok
+test_identity_isolation (test_session_manager.SessionTests.test_identity_isolation) ... ok
+test_raw_token_not_stored_as_key (test_session_manager.SessionTests.test_raw_token_not_stored_as_key) ... ok
+test_revoked_session (test_session_manager.SessionTests.test_revoked_session) ... ok
+test_unique_tokens (test_session_manager.SessionTests.test_unique_tokens) ... ok
+test_unknown_token (test_session_manager.SessionTests.test_unknown_token) ... ok
+test_valid_session (test_session_manager.SessionTests.test_valid_session) ... ok
+
+----------------------------------------------------------------------
+Ran 126 tests in 1.261s
+
+OK

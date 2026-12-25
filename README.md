@@ -24,11 +24,14 @@ using synthetic accounts and records.
 - HTTP bearer-token profile authentication
 - End-to-end GraphQL record and mutation authorization
 - HTTP request validation and centralized error sanitization
+- Bounded GraphQL query resource budgets
+- Configurable socket inactivity timeout
+- Data-minimized structured security audit events
 
 ## Validation Results
 
-- 100 automated tests passed
-- 39 SHA-256 file integrity checks passed
+- 126 automated tests passed
+- 45 SHA-256 file integrity checks passed
 - Local HTTP proxy and GraphQL communication verified
 
 ## Installation
@@ -58,7 +61,8 @@ The demonstration server listens on 127.0.0.1:8766.
 - Synthetic accounts and in-memory storage
 - No production authentication provider
 - No persistent database
-- Broader HTTP protocol validation, query resource limits and connection timeouts remain incomplete
+- Broader HTTP protocol validation, total request deadlines and advanced resource accounting remain incomplete
+- Audit logs are not persistently stored or tamper-resistant
 - Not intended for production deployment
 
 ## Responsible Research
