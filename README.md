@@ -23,11 +23,12 @@ using synthetic accounts and records.
 - Automated regression testing
 - HTTP bearer-token profile authentication
 - End-to-end GraphQL record and mutation authorization
+- HTTP request validation and centralized error sanitization
 
 ## Validation Results
 
-- 70 automated tests passed
-- 35 SHA-256 file integrity checks passed
+- 100 automated tests passed
+- 39 SHA-256 file integrity checks passed
 - Local HTTP proxy and GraphQL communication verified
 
 ## Installation
@@ -57,7 +58,7 @@ The demonstration server listens on 127.0.0.1:8766.
 - Synthetic accounts and in-memory storage
 - No production authentication provider
 - No persistent database
-- GraphQL request validation and resource protection remain incomplete
+- Broader HTTP protocol validation, query resource limits and connection timeouts remain incomplete
 - Not intended for production deployment
 
 ## Responsible Research

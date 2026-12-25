@@ -1,23 +1,119 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from graphql_api import execute_query
 from security_core import SecurityCore
+from safe_errors import format_error
 import json
 
 
 class Handler(BaseHTTPRequestHandler):
+
+    def send_json_response(self, status, payload, close=False):
+        body = json.dumps(payload).encode("utf-8")
+
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+
+        if close:
+            self.close_connection = True
+            self.send_header("Connection", "close")
+
+        self.end_headers()
+        self.wfile.write(body)
+
+    def send_api_error(self, status):
+        messages = {
+            400: "Invalid request",
+            404: "Not found",
+            413: "Request too large",
+            415: "Unsupported media type"
+        }
+
+        details = format_error(ValueError())
+
+        self.send_json_response(
+            status,
+            {
+                "errors": [
+                    {
+                        "message": messages.get(
+                            status, "Invalid request"
+                        ),
+                        "extensions": {
+                            "reference": details["reference"]
+                        }
+                    }
+                ]
+            },
+            close=True
+        )
+
     def do_POST(self):
         if self.path != "/graphql":
-            self.send_error(404)
+            self.send_api_error(404)
             return
 
         try:
-            length = int(self.headers.get("Content-Length", 0))
+            lengths = self.headers.get_all(
+                "Content-Length", []
+            )
 
-            if not 0 < length <= 4096:
-                self.send_error(400)
+            if (
+                len(lengths) != 1
+                or self.headers.get_all("Transfer-Encoding", [])
+            ):
+                self.send_api_error(400)
                 return
 
-            payload = json.loads(self.rfile.read(length))
+            length_value = lengths[0].strip()
+
+            if not (
+                length_value.isascii()
+                and length_value.isdigit()
+            ):
+                self.send_api_error(400)
+                return
+
+            length = int(length_value)
+
+            if length <= 0:
+                self.send_api_error(400)
+                return
+
+            if length > 4096:
+                self.send_api_error(413)
+                return
+
+            content_types = self.headers.get_all(
+                "Content-Type", []
+            )
+
+            if (
+                len(content_types) != 1
+                or self.headers.get_content_type()
+                != "application/json"
+            ):
+                self.send_api_error(415)
+                return
+
+            raw = self.rfile.read(length)
+
+            if len(raw) != length:
+                self.send_api_error(400)
+                return
+
+            payload = json.loads(raw.decode("utf-8"))
+
+            if not isinstance(payload, dict):
+                self.send_api_error(400)
+                return
+
+            query = payload.get("query")
+
+            if not isinstance(query, str) or not query.strip():
+                self.send_api_error(400)
+                return
             headers = self.headers.get_all(
                 "Authorization", []
             )
@@ -32,27 +128,21 @@ class Handler(BaseHTTPRequestHandler):
                     or len(parts) != 2
                     or parts[0].lower() != "bearer"
                 ):
-                    self.send_error(400, "Invalid request")
+                    self.send_api_error(400)
                     return
 
                 token = parts[1]
 
             result = execute_query(
                 self.server.core,
-                payload["query"],
+                query,
                 token
             )
 
-            body = json.dumps(result).encode()
-
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
+            self.send_json_response(200, result)
 
         except (ValueError, KeyError, TypeError):
-            self.send_error(400, "Invalid request")
+            self.send_api_error(400)
 
 def create_server(port=8766, core=None):
     server = HTTPServer(("127.0.0.1", port), Handler)

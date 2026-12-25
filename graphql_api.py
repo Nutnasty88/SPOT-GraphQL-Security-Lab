@@ -1,4 +1,5 @@
-from graphql import build_schema, graphql_sync, GraphQLError
+from graphql import build_schema, graphql_sync
+from graphql_errors import SafeGraphQLError, sanitize_result
 from safe_errors import format_error
 
 
@@ -42,10 +43,7 @@ def resolve_me(root, info):
 
     if user is None:
         error = format_error(PermissionError())
-        raise GraphQLError(
-            error["message"],
-            extensions={"reference": error["reference"]}
-        )
+        raise SafeGraphQLError(error)
 
     return {"username": user}
 
@@ -59,10 +57,7 @@ def resolve_record(root, info, recordId):
     if "error" in result:
         error = result["error"]
 
-        raise GraphQLError(
-            error["message"],
-            extensions={"reference": error["reference"]}
-        )
+        raise SafeGraphQLError(error)
 
     return result["data"]
 
@@ -82,10 +77,7 @@ def resolve_change_visibility(
     if "error" in result:
         error = result["error"]
 
-        raise GraphQLError(
-            error["message"],
-            extensions={"reference": error["reference"]}
-        )
+        raise SafeGraphQLError(error)
 
     return result["data"]
 
@@ -99,7 +91,7 @@ schema.query_type.fields["record"].resolve = resolve_record
 
 
 def execute_query(core, query, token=None):
-    return graphql_sync(
+    result = graphql_sync(
         schema,
         query,
         root_value={
@@ -110,4 +102,5 @@ def execute_query(core, query, token=None):
             "core": core,
             "token": token
         }
-    ).formatted
+    )
+    return sanitize_result(result)

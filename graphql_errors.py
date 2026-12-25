@@ -1,40 +1,91 @@
-from graphql import build_schema, graphql_sync
+from graphql import build_schema, graphql_sync, GraphQLError
 from safe_errors import format_error
 import json
 
-schema = build_schema("""
-    type Query {
-        health: String!
-        demo: String
-    }
-""")
 
-def resolve_demo(root, info):
-    raise RuntimeError("SYNTHETIC_INTERNAL_SECRET")
+class SafeGraphQLError(GraphQLError):
 
-schema.query_type.fields["demo"].resolve = resolve_demo
+    def __init__(self, safe_error):
+        super().__init__(
+            safe_error["message"],
+            extensions={
+                "reference": safe_error["reference"]
+            }
+        )
+
 
 def sanitize_result(result):
     response = result.formatted
 
-    if result.errors:
-        response["errors"] = [
-            format_error(
-                error.original_error or error
-            )
-            for error in result.errors
-        ]
+    if not result.errors:
+        return response
 
+    sanitized = []
+
+    for error in result.errors:
+        original = error.original_error
+
+        if isinstance(error, SafeGraphQLError):
+            trusted = error
+        elif isinstance(original, SafeGraphQLError):
+            trusted = original
+        else:
+            trusted = None
+
+        if trusted is not None:
+            safe = {
+                "message": trusted.message,
+                "extensions": {
+                    "reference": trusted.extensions["reference"]
+                }
+            }
+        else:
+            if error.path is None:
+                details = format_error(ValueError())
+            else:
+                details = format_error(original or error)
+
+            safe = {
+                "message": details["message"],
+                "extensions": {
+                    "reference": details["reference"]
+                }
+            }
+
+        if error.path is not None:
+            safe["path"] = error.path
+
+        sanitized.append(safe)
+
+    response["errors"] = sanitized
     return response
 
-result = graphql_sync(schema, "{ demo }")
-response = sanitize_result(result)
 
-serialized = json.dumps(response, indent=2)
+def main():
+    schema = build_schema("""
+        type Query {
+            demo: String
+        }
+    """)
 
-assert "SYNTHETIC_INTERNAL_SECRET" not in serialized
-assert response["errors"][0]["message"] == "Internal server error"
-assert "reference" in response["errors"][0]
+    def resolve_demo(root, info):
+        raise RuntimeError("SYNTHETIC_INTERNAL_SECRET")
 
-print(serialized)
-print("\nPASS: GraphQL internal error sanitized")
+    schema.query_type.fields["demo"].resolve = resolve_demo
+
+    response = sanitize_result(
+        graphql_sync(schema, "{ demo }")
+    )
+
+    serialized = json.dumps(response, indent=2)
+
+    assert "SYNTHETIC_INTERNAL_SECRET" not in serialized
+    assert response["errors"][0]["message"] == "Internal server error"
+    assert "reference" in response["errors"][0]["extensions"]
+
+    print(serialized)
+    print("PASS: GraphQL internal error sanitized")
+
+
+if __name__ == "__main__":
+    main()
