@@ -7,10 +7,30 @@ schema = build_schema("""
         username: String!
     }
 
+    type WorkoutRecord {
+        owner: String!
+        activity: String!
+        visibility: String!
+    }
+
+    enum Visibility {
+        PUBLIC
+        FRIENDS
+        PRIVATE
+    }
+
+    type Mutation {
+        changeVisibility(
+            recordId: ID!
+            visibility: Visibility!
+        ): WorkoutRecord
+    }
+
     type Query {
         health: String!
         service: String!
         me: Profile
+        record(recordId: ID!): WorkoutRecord
     }
 """)
 
@@ -30,7 +50,52 @@ def resolve_me(root, info):
     return {"username": user}
 
 
+def resolve_record(root, info, recordId):
+    core = info.context["core"]
+    token = info.context.get("token")
+
+    result = core.read_record(token, recordId)
+
+    if "error" in result:
+        error = result["error"]
+
+        raise GraphQLError(
+            error["message"],
+            extensions={"reference": error["reference"]}
+        )
+
+    return result["data"]
+
+
+def resolve_change_visibility(
+    root, info, recordId, visibility
+):
+    core = info.context["core"]
+    token = info.context.get("token")
+
+    result = core.change_visibility(
+        token,
+        recordId,
+        visibility.lower()
+    )
+
+    if "error" in result:
+        error = result["error"]
+
+        raise GraphQLError(
+            error["message"],
+            extensions={"reference": error["reference"]}
+        )
+
+    return result["data"]
+
+
+schema.mutation_type.fields[
+    "changeVisibility"
+].resolve = resolve_change_visibility
+
 schema.query_type.fields["me"].resolve = resolve_me
+schema.query_type.fields["record"].resolve = resolve_record
 
 
 def execute_query(core, query, token=None):

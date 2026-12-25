@@ -21,6 +21,10 @@ class SecurityCore:
 
     def read_record(self, token, record_id):
         user = self.sessions.validate(token)
+
+        if token is not None and user is None:
+            return {"error": format_error(PermissionError())}
+
         record = self.records.get(record_id)
 
         if record is None or not can_view(

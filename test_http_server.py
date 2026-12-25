@@ -115,6 +115,188 @@ class HTTPServerTests(unittest.TestCase):
 
         self.assertEqual(status, 400)
 
+    def read_workout(self, token=None):
+        authorization = (
+            f"Bearer {token}" if token is not None else None
+        )
+
+        status, body = self.request(
+            '{ record(recordId: "workout-1") '
+            '{ owner activity visibility } }',
+            authorization=authorization
+        )
+
+        self.assertEqual(status, 200)
+        return json.loads(body)
+
+    def assert_record_denied(self, result):
+        self.assertIsNone(result["data"]["record"])
+        self.assertEqual(
+            result["errors"][0]["message"],
+            "Access denied"
+        )
+
+    def configure_visibility(self, visibility):
+        core = self.server.core
+        owner = core.sessions.create("alice")
+
+        result = core.change_visibility(
+            owner, "workout-1", visibility
+        )
+        self.assertEqual(
+            result["data"]["visibility"], visibility
+        )
+
+    def test_record_owner_access(self):
+        token = self.server.core.sessions.create("alice")
+        result = self.read_workout(token)
+        self.assertEqual(
+            result["data"]["record"]["owner"], "alice"
+        )
+
+    def test_record_private_denials(self):
+        token = self.server.core.sessions.create("bob")
+        self.assert_record_denied(self.read_workout(token))
+        self.assert_record_denied(self.read_workout())
+
+    def test_record_friends_policy(self):
+        self.configure_visibility("friends")
+        sessions = self.server.core.sessions
+        bob = sessions.create("bob")
+        charlie = sessions.create("charlie")
+
+        result = self.read_workout(bob)
+        self.assertEqual(
+            result["data"]["record"]["visibility"],
+            "friends"
+        )
+        self.assert_record_denied(self.read_workout(charlie))
+
+    def test_record_anonymous_public(self):
+        self.configure_visibility("public")
+        result = self.read_workout()
+        self.assertEqual(
+            result["data"]["record"]["visibility"],
+            "public"
+        )
+
+    def test_record_revoked_session_denied(self):
+        self.configure_visibility("public")
+        sessions = self.server.core.sessions
+        token = sessions.create("bob")
+        sessions.revoke(token)
+        self.assert_record_denied(self.read_workout(token))
+
+    def test_record_expired_session_denied(self):
+        self.configure_visibility("public")
+        sessions = self.server.core.sessions
+
+        now = [100.0]
+        sessions.clock = lambda: now[0]
+
+        token = sessions.create("bob")
+        now[0] += sessions.ttl
+        self.assert_record_denied(self.read_workout(token))
+
+    def change_workout(self, token=None, visibility="PUBLIC"):
+        authorization = (
+            f"Bearer {token}" if token is not None else None
+        )
+
+        query = (
+            'mutation { changeVisibility('
+            'recordId: "workout-1", '
+            f'visibility: {visibility}) '
+            '{ owner activity visibility } }'
+        )
+
+        status, body = self.request(
+            query, authorization=authorization
+        )
+
+        self.assertEqual(status, 200)
+        return json.loads(body)
+
+    def assert_mutation_denied(self, token):
+        original = dict(
+            self.server.core.records["workout-1"]
+        )
+
+        result = self.change_workout(token)
+
+        self.assertIsNone(
+            result["data"]["changeVisibility"]
+        )
+        self.assertEqual(
+            result["errors"][0]["message"],
+            "Access denied"
+        )
+        self.assertEqual(
+            self.server.core.records["workout-1"],
+            original
+        )
+
+    def test_mutation_owner_allowed(self):
+        core = self.server.core
+        original = dict(core.records["workout-1"])
+        token = core.sessions.create("alice")
+
+        result = self.change_workout(token)
+        updated = result["data"]["changeVisibility"]
+
+        self.assertEqual(updated["visibility"], "public")
+        self.assertEqual(updated["owner"], original["owner"])
+        self.assertEqual(
+            updated["activity"], original["activity"]
+        )
+
+    def test_mutation_unauthorized_denied(self):
+        bob = self.server.core.sessions.create("bob")
+        self.assert_mutation_denied(bob)
+        self.assert_mutation_denied(None)
+
+    def test_mutation_revoked_denied(self):
+        sessions = self.server.core.sessions
+        token = sessions.create("alice")
+        sessions.revoke(token)
+        self.assert_mutation_denied(token)
+
+    def test_mutation_expired_denied(self):
+        sessions = self.server.core.sessions
+        now = [100.0]
+        sessions.clock = lambda: now[0]
+
+        token = sessions.create("alice")
+        now[0] += sessions.ttl
+
+        self.assert_mutation_denied(token)
+
+    def test_mutation_invalid_visibility(self):
+        core = self.server.core
+        original = dict(core.records["workout-1"])
+        token = core.sessions.create("alice")
+
+        result = self.change_workout(token, "UNKNOWN")
+
+        self.assertIn("errors", result)
+        self.assertEqual(
+            core.records["workout-1"], original
+        )
+
+    def test_mutation_read_policy_transition(self):
+        token = self.server.core.sessions.create("alice")
+
+        self.change_workout(token, "PUBLIC")
+        result = self.read_workout()
+
+        self.assertEqual(
+            result["data"]["record"]["visibility"],
+            "public"
+        )
+
+        self.change_workout(token, "PRIVATE")
+        self.assert_record_denied(self.read_workout())
+
     def test_unknown_route(self):
         status, _ = self.request(
             "{ health }", path="/unknown"
