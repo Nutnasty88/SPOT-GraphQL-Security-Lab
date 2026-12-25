@@ -1,6 +1,6 @@
 # SPOT GraphQL Security Lab
 
-Version: 0.1.0 (v0.2.0 in development)
+Version: 0.2.0
 
 A local, defensive API security education project developed
 by Jason Schlagel (Nutnasty88).
@@ -27,11 +27,14 @@ using synthetic accounts and records.
 - Bounded GraphQL query resource budgets
 - Configurable socket inactivity timeout
 - Data-minimized structured security audit events
+- Optional SQLite-backed record storage
+- Parameterized database operations and constraints
+- Verified persistence across independent server processes
 
 ## Validation Results
 
-- 126 automated tests passed
-- 45 SHA-256 file integrity checks passed
+- 175 automated tests passed
+- 54 SHA-256 file integrity checks passed
 - Local HTTP proxy and GraphQL communication verified
 
 ## Installation
@@ -54,13 +57,20 @@ Requires Python 3.12 or a compatible version.
 
     python server.py
 
-The demonstration server listens on 127.0.0.1:8766.
+The default demonstration server listens on 127.0.0.1:8766.
+
+Optional persistent SQLite mode:
+
+    python server.py --port 8767 --database lab.sqlite3
+
+Both modes remain bound to localhost.
 
 ## Known Limitations
 
-- Synthetic accounts and in-memory storage
+- Synthetic accounts; sessions and friendship relationships remain in memory
 - No production authentication provider
-- No persistent database
+- No database encryption or schema migration framework
+- No public session-issuance endpoint
 - Broader HTTP protocol validation, total request deadlines and advanced resource accounting remain incomplete
 - Audit logs are not persistently stored or tamper-resistant
 - Not intended for production deployment

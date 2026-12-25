@@ -47,7 +47,7 @@ class SecurityCoreTests(unittest.TestCase):
         self.assertNotIn("data", result)
 
     def test_denied_update_preserves_record(self):
-        before = dict(self.core.records[self.record])
+        before = dict(self.core.repository.get(self.record))
 
         result = self.core.change_visibility(
             self.bob, self.record, "public"
@@ -55,7 +55,7 @@ class SecurityCoreTests(unittest.TestCase):
 
         self.assertIn("error", result)
         self.assertEqual(
-            self.core.records[self.record], before
+            self.core.repository.get(self.record), before
         )
 
 

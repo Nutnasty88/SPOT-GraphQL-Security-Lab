@@ -1,10 +1,12 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from graphql_api import execute_query
 from security_core import SecurityCore
+from sqlite_repository import SQLiteRecordRepository
 from safe_errors import format_error
 import json
 import math
 import logging
+import argparse
 
 DEFAULT_CONNECTION_TIMEOUT = 5.0
 
@@ -155,7 +157,8 @@ class Handler(BaseHTTPRequestHandler):
 def create_server(
     port=8766,
     core=None,
-    connection_timeout=DEFAULT_CONNECTION_TIMEOUT
+    connection_timeout=DEFAULT_CONNECTION_TIMEOUT,
+    database_path=None
 ):
     if (
         isinstance(connection_timeout, bool)
@@ -164,20 +167,66 @@ def create_server(
         or connection_timeout <= 0
     ):
         raise ValueError("Invalid connection timeout")
+    if core is not None and database_path is not None:
+        raise ValueError(
+            "Specify either core or database_path, not both"
+        )
+
     server = HTTPServer(("127.0.0.1", port), Handler)
-    server.connection_timeout = connection_timeout
-    server.core = SecurityCore() if core is None else core
-    return server
+
+    try:
+        if database_path is not None:
+            core = SecurityCore(
+                repository=SQLiteRecordRepository(database_path)
+            )
+
+        server.connection_timeout = connection_timeout
+        server.core = SecurityCore() if core is None else core
+        return server
+
+    except BaseException:
+        server.server_close()
+        raise
 
 
-def main():
+def main(argv=None):
     logging.basicConfig(
         level=logging.INFO,
         format="%(message)s"
     )
-    with create_server() as server:
-        print("SPOT GraphQL Lab: http://127.0.0.1:8766/graphql")
-        server.serve_forever()
+    parser = argparse.ArgumentParser(
+        description="SPOT GraphQL Security Lab"
+    )
+
+    parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument(
+        "--database", default=None,
+        help="Optional path to a SQLite database"
+    )
+
+    args = parser.parse_args(argv)
+
+    with create_server(
+        port=args.port,
+        database_path=args.database
+    ) as server:
+        print(
+            f"SPOT GraphQL Lab: "
+            f"http://127.0.0.1:{server.server_address[1]}/graphql",
+            flush=True
+        )
+
+        print(
+            "Storage mode: SQLite"
+            if args.database is not None
+            else "Storage mode: in-memory",
+            flush=True
+        )
+
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
 
 
 if __name__ == "__main__":

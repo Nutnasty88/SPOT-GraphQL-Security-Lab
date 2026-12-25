@@ -1,21 +1,19 @@
 from session_manager import SessionManager
 from access_policy import can_view
-from data_integrity import update_visibility
+from record_repository import InMemoryRecordRepository, RecordRepository
 from safe_errors import format_error
 
 
 class SecurityCore:
 
-    def __init__(self):
+    def __init__(self, repository: RecordRepository | None = None):
         self.sessions = SessionManager()
 
-        self.records = {
-            "workout-1": {
-                "owner": "alice",
-                "activity": "Running",
-                "visibility": "private"
-            }
-        }
+        self.repository = (
+            InMemoryRecordRepository()
+            if repository is None
+            else repository
+        )
 
         self.friends = {"alice": ["bob"]}
 
@@ -25,7 +23,7 @@ class SecurityCore:
         if token is not None and user is None:
             return {"error": format_error(PermissionError())}
 
-        record = self.records.get(record_id)
+        record = self.repository.get(record_id)
 
         if record is None or not can_view(
             user,
@@ -40,16 +38,9 @@ class SecurityCore:
     def change_visibility(self, token, record_id, visibility):
         try:
             user = self.sessions.validate(token)
-            record = self.records.get(record_id)
-
-            if record is None:
-                raise PermissionError()
-
-            updated = update_visibility(
-                user, record, visibility
+            updated = self.repository.change_visibility(
+                record_id, user, visibility
             )
-
-            self.records[record_id] = updated
             return {"data": dict(updated)}
 
         except (PermissionError, ValueError) as error:

@@ -219,7 +219,7 @@ class HTTPServerTests(unittest.TestCase):
 
     def assert_mutation_denied(self, token):
         original = dict(
-            self.server.core.records["workout-1"]
+            self.server.core.repository.get("workout-1")
         )
 
         result = self.change_workout(token)
@@ -232,13 +232,13 @@ class HTTPServerTests(unittest.TestCase):
             "Access denied"
         )
         self.assertEqual(
-            self.server.core.records["workout-1"],
+            self.server.core.repository.get("workout-1"),
             original
         )
 
     def test_mutation_owner_allowed(self):
         core = self.server.core
-        original = dict(core.records["workout-1"])
+        original = dict(core.repository.get("workout-1"))
         token = core.sessions.create("alice")
 
         result = self.change_workout(token)
@@ -273,14 +273,14 @@ class HTTPServerTests(unittest.TestCase):
 
     def test_mutation_invalid_visibility(self):
         core = self.server.core
-        original = dict(core.records["workout-1"])
+        original = dict(core.repository.get("workout-1"))
         token = core.sessions.create("alice")
 
         result = self.change_workout(token, "UNKNOWN")
 
         self.assertIn("errors", result)
         self.assertEqual(
-            core.records["workout-1"], original
+            core.repository.get("workout-1"), original
         )
 
     def test_mutation_read_policy_transition(self):

@@ -12,7 +12,7 @@ class MutationAuthorizationTests(unittest.TestCase):
         self.bob = self.core.sessions.create("bob")
 
         self.original = dict(
-            self.core.records["workout-1"]
+            self.core.repository.get("workout-1")
         )
 
     def change(self, token=None, visibility="PUBLIC"):
@@ -29,7 +29,7 @@ class MutationAuthorizationTests(unittest.TestCase):
 
     def assert_unchanged(self):
         self.assertEqual(
-            self.core.records["workout-1"],
+            self.core.repository.get("workout-1"),
             self.original
         )
 
@@ -85,7 +85,7 @@ class MutationAuthorizationTests(unittest.TestCase):
     def test_owner_and_activity_preserved(self):
         self.change(self.alice)
 
-        updated = self.core.records["workout-1"]
+        updated = self.core.repository.get("workout-1")
 
         self.assertEqual(
             updated["owner"], self.original["owner"]

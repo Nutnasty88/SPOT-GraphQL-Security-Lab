@@ -77,7 +77,7 @@ class QueryLimitTests(unittest.TestCase):
         )
 
     def test_rejected_mutation_preserves_record(self):
-        original = dict(self.core.records["workout-1"])
+        original = dict(self.core.repository.get("workout-1"))
         token = self.core.sessions.create("alice")
 
         query = (
@@ -93,7 +93,7 @@ class QueryLimitTests(unittest.TestCase):
 
         self.assertIn("errors", result)
         self.assertEqual(
-            self.core.records["workout-1"], original
+            self.core.repository.get("workout-1"), original
         )
 
 
