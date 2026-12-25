@@ -1,6 +1,6 @@
 # SPOT GraphQL Security Lab
 
-Version: 0.1.0
+Version: 0.1.0 (v0.2.0 in development)
 
 A local, defensive API security education project developed
 by Jason Schlagel (Nutnasty88).
@@ -21,11 +21,12 @@ using synthetic accounts and records.
 - Data integrity and input validation
 - Error sanitization
 - Automated regression testing
+- HTTP bearer-token profile authentication
 
 ## Validation Results
 
-- 31 automated tests passed
-- 28 SHA-256 file integrity checks passed
+- 42 automated tests passed
+- 32 SHA-256 file integrity checks passed
 - Local HTTP proxy and GraphQL communication verified
 
 ## Installation
@@ -55,7 +56,7 @@ The demonstration server listens on 127.0.0.1:8766.
 - Synthetic accounts and in-memory storage
 - No production authentication provider
 - No persistent database
-- Security core is not fully integrated into the HTTP server
+- Object authorization and mutations are not yet integrated into the HTTP GraphQL API
 - Not intended for production deployment
 
 ## Responsible Research

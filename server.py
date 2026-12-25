@@ -1,18 +1,8 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from graphql import build_schema, graphql_sync
+from graphql_api import execute_query
+from security_core import SecurityCore
 import json
 
-schema = build_schema("""
-    type Query {
-        health: String!
-        service: String!
-    }
-""")
-
-root = {
-    "health": "ok",
-    "service": "SPOT GraphQL Lab"
-}
 
 class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
@@ -28,13 +18,32 @@ class Handler(BaseHTTPRequestHandler):
                 return
 
             payload = json.loads(self.rfile.read(length))
-            result = graphql_sync(
-                schema,
-                payload["query"],
-                root_value=root
+            headers = self.headers.get_all(
+                "Authorization", []
             )
 
-            body = json.dumps(result.formatted).encode()
+            token = None
+
+            if headers:
+                parts = headers[0].split()
+
+                if (
+                    len(headers) != 1
+                    or len(parts) != 2
+                    or parts[0].lower() != "bearer"
+                ):
+                    self.send_error(400, "Invalid request")
+                    return
+
+                token = parts[1]
+
+            result = execute_query(
+                self.server.core,
+                payload["query"],
+                token
+            )
+
+            body = json.dumps(result).encode()
 
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
@@ -45,5 +54,17 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, KeyError, TypeError):
             self.send_error(400, "Invalid request")
 
-print("SPOT GraphQL Lab: http://127.0.0.1:8766/graphql")
-HTTPServer(("127.0.0.1", 8766), Handler).serve_forever()
+def create_server(port=8766, core=None):
+    server = HTTPServer(("127.0.0.1", port), Handler)
+    server.core = SecurityCore() if core is None else core
+    return server
+
+
+def main():
+    with create_server() as server:
+        print("SPOT GraphQL Lab: http://127.0.0.1:8766/graphql")
+        server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

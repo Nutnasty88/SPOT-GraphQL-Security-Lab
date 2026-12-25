@@ -1,0 +1,70 @@
+test_activity_preserved (test_data_integrity.DataIntegrityTests.test_activity_preserved) ... ok
+test_anonymous_denied (test_data_integrity.DataIntegrityTests.test_anonymous_denied) ... ok
+test_invalid_visibility (test_data_integrity.DataIntegrityTests.test_invalid_visibility) ... ok
+test_non_owner_denied (test_data_integrity.DataIntegrityTests.test_non_owner_denied) ... ok
+test_original_preserved (test_data_integrity.DataIntegrityTests.test_original_preserved) ... ok
+test_owner_update (test_data_integrity.DataIntegrityTests.test_owner_update) ... ok
+test_ownership_preserved (test_data_integrity.DataIntegrityTests.test_ownership_preserved) ... ok
+test_anonymous_profile_denied (test_graphql_api.GraphQLAPITests.test_anonymous_profile_denied) ... Request failed: reference=5d6381e90738465cb4efe2478f891923 category=PermissionError
+ok
+test_authenticated_profile (test_graphql_api.GraphQLAPITests.test_authenticated_profile) ... ok
+test_public_health_query (test_graphql_api.GraphQLAPITests.test_public_health_query) ... ok
+test_revoked_session_denied (test_graphql_api.GraphQLAPITests.test_revoked_session_denied) ... Request failed: reference=ac1ceb54bff4485bb3b7592a6b70d5f5 category=PermissionError
+ok
+test_anonymous_profile_denied (test_http_server.HTTPServerTests.test_anonymous_profile_denied) ... Request failed: reference=00e8a790759f474d9deb88fdf9a77453 category=PermissionError
+127.0.0.1 - - [25/Dec/2026 11:49:46] "POST /graphql HTTP/1.1" 200 -
+ok
+test_authenticated_profile (test_http_server.HTTPServerTests.test_authenticated_profile) ... 127.0.0.1 - - [25/Dec/2026 11:49:46] "POST /graphql HTTP/1.1" 200 -
+ok
+test_health_query (test_http_server.HTTPServerTests.test_health_query) ... 127.0.0.1 - - [25/Dec/2026 11:49:46] "POST /graphql HTTP/1.1" 200 -
+ok
+test_malformed_authorization_denied (test_http_server.HTTPServerTests.test_malformed_authorization_denied) ... 127.0.0.1 - - [25/Dec/2026 11:49:46] code 400, message Invalid request
+127.0.0.1 - - [25/Dec/2026 11:49:46] "POST /graphql HTTP/1.1" 400 -
+ok
+test_revoked_session_denied (test_http_server.HTTPServerTests.test_revoked_session_denied) ... Request failed: reference=1538f9ca76944c8a9417d16ed733ad70 category=PermissionError
+127.0.0.1 - - [25/Dec/2026 11:49:46] "POST /graphql HTTP/1.1" 200 -
+ok
+test_service_query (test_http_server.HTTPServerTests.test_service_query) ... 127.0.0.1 - - [25/Dec/2026 11:49:46] "POST /graphql HTTP/1.1" 200 -
+ok
+test_unknown_route (test_http_server.HTTPServerTests.test_unknown_route) ... 127.0.0.1 - - [25/Dec/2026 11:49:46] code 404, message Not Found
+127.0.0.1 - - [25/Dec/2026 11:49:46] "POST /unknown HTTP/1.1" 404 -
+ok
+test_anonymous_private (test_privacy_policy.PrivacyTests.test_anonymous_private) ... ok
+test_friend_removed (test_privacy_policy.PrivacyTests.test_friend_removed) ... ok
+test_public_to_private (test_privacy_policy.PrivacyTests.test_public_to_private) ... ok
+test_unknown_visibility (test_privacy_policy.PrivacyTests.test_unknown_visibility) ... ok
+test_internal_error (test_safe_errors.SafeErrorTests.test_internal_error) ... Request failed: reference=5c42c5bdd63e4b6baeff7a81ee8ab74f category=RuntimeError
+ok
+test_permission_error (test_safe_errors.SafeErrorTests.test_permission_error) ... Request failed: reference=3d43af5a4f56483090620ced48bca1cd category=PermissionError
+ok
+test_response_fields (test_safe_errors.SafeErrorTests.test_response_fields) ... Request failed: reference=20d030803ffb47179b43a8c4cdb2086a category=RuntimeError
+ok
+test_sensitive_details_removed (test_safe_errors.SafeErrorTests.test_sensitive_details_removed) ... Request failed: reference=d9a41882eede47ddbb789304552d2ac7 category=RuntimeError
+ok
+test_unique_references (test_safe_errors.SafeErrorTests.test_unique_references) ... Request failed: reference=a6cd4e2a61544e789c19b493b7e2b6d1 category=RuntimeError
+Request failed: reference=4aa04edf5a15463d9a2ebdcb02d8b7c7 category=RuntimeError
+ok
+test_validation_error (test_safe_errors.SafeErrorTests.test_validation_error) ... Request failed: reference=56c5874df1a947e493c3113819146858 category=ValueError
+ok
+test_authorized_visibility_change (test_security_core.SecurityCoreTests.test_authorized_visibility_change) ... ok
+test_denied_update_preserves_record (test_security_core.SecurityCoreTests.test_denied_update_preserves_record) ... Request failed: reference=83f493232ea7408483eab2257fc354f4 category=PermissionError
+ok
+test_friend_visibility (test_security_core.SecurityCoreTests.test_friend_visibility) ... ok
+test_owner_read (test_security_core.SecurityCoreTests.test_owner_read) ... ok
+test_private_record_protected (test_security_core.SecurityCoreTests.test_private_record_protected) ... Request failed: reference=922a01c010194c45920a7e3f631cdebf category=PermissionError
+ok
+test_revoked_session (test_security_core.SecurityCoreTests.test_revoked_session) ... Request failed: reference=85b7bee98b3d4e23a0e36629bee106ce category=PermissionError
+ok
+test_empty_token (test_session_manager.SessionTests.test_empty_token) ... ok
+test_expired_session (test_session_manager.SessionTests.test_expired_session) ... ok
+test_identity_isolation (test_session_manager.SessionTests.test_identity_isolation) ... ok
+test_raw_token_not_stored_as_key (test_session_manager.SessionTests.test_raw_token_not_stored_as_key) ... ok
+test_revoked_session (test_session_manager.SessionTests.test_revoked_session) ... ok
+test_unique_tokens (test_session_manager.SessionTests.test_unique_tokens) ... ok
+test_unknown_token (test_session_manager.SessionTests.test_unknown_token) ... ok
+test_valid_session (test_session_manager.SessionTests.test_valid_session) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.184s
+
+OK
