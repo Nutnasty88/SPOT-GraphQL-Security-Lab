@@ -1,0 +1,131 @@
+:root {
+    color-scheme: dark;
+    --green: #a3ff12;
+    --purple: #b45cff;
+    --pink: #ff3864;
+    --panel: #11131b;
+    --border: #2d2940;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 36px;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top right, #24103b, transparent 45%),
+        #08090e;
+    color: #e4e7ef;
+    font-family: system-ui, sans-serif;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+}
+
+.emblem {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px #a3ff1240);
+}
+
+h1 {
+    color: var(--green);
+    font-size: clamp(24px, 4vw, 42px);
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: var(--purple);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 32px 0;
+}
+
+article {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--purple);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+article h2 {
+    font-size: 42px;
+    color: var(--green);
+    margin-bottom: 0;
+}
+
+article:nth-child(2) h2,
+article:nth-child(4) h2 {
+    color: var(--pink);
+}
+
+article:nth-child(5) h2 {
+    color: #ffbc42;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+}
+
+th, td {
+    padding: 18px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    color: var(--purple);
+}
+
+td:nth-child(2) {
+    color: var(--green);
+}
+
+td:nth-child(3) {
+    color: var(--pink);
+}
+
+td:nth-child(4) {
+    color: #ffbc42;
+}
+
+footer {
+    color: #9297a6;
+    margin-top: 32px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    th, td {
+        padding: 10px;
+    }
+
+    .emblem {
+        width: 80px;
+        height: 80px;
+    }
+}
