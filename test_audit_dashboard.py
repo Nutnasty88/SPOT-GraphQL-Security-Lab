@@ -42,3 +42,27 @@ class AuditDashboardTests(unittest.TestCase):
         self.assertIn(
             "does not establish authenticity", html
         )
+
+    def test_chart_present(self):
+        html = render_dashboard(self.report)
+        self.assertIn("Audit outcome distribution", html)
+
+    def test_chart_percentages(self):
+        html = render_dashboard(self.report)
+        self.assertEqual(html.count("(33.3%)"), 3)
+
+    def test_chart_total(self):
+        html = render_dashboard(self.report)
+        self.assertIn("<strong>3</strong>", html)
+
+    def test_chart_empty_state(self):
+        html = render_dashboard(summarize_events([]))
+        self.assertIn("<strong>0</strong>", html)
+        self.assertIn('value="0" max="1"', html)
+
+    def test_chart_single_outcome(self):
+        report = summarize_events([
+            {"event": "record_read", "outcome": "denied"}
+        ])
+        html = render_dashboard(report)
+        self.assertIn("Denied: 1 (100.0%)", html)

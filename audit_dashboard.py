@@ -70,6 +70,7 @@ def render_dashboard(report):
 </div>
 </header>
 <section>{card_html}</section>
+{render_outcome_chart(totals)}
 <h2>Event breakdown</h2>
 <table>
 <thead>
@@ -86,3 +87,51 @@ def render_dashboard(report):
 </body>
 </html>
 """
+
+
+def render_outcome_chart(totals):
+    total = sum(totals.values())
+    allowed = totals["allowed"]
+    denied = totals["denied"]
+
+    first = allowed / total * 100 if total else 0
+    second = (allowed + denied) / total * 100 if total else 0
+
+    gradient = (
+        f"conic-gradient(#a3ff12 0% {first:.4f}%, "
+        f"#ff3864 {first:.4f}% {second:.4f}%, "
+        f"#ffbc42 {second:.4f}% 100%)"
+        if total else "#272333"
+    )
+
+    legend = []
+
+    for outcome in ("allowed", "denied", "rejected"):
+        count = totals[outcome]
+        percent = count / total * 100 if total else 0
+
+        legend.append(
+            f'<div class="outcome {outcome}">'
+            f'<p>{outcome.title()}: {count} '
+            f'({percent:.1f}%)</p>'
+            f'<progress value="{count}" max="{total or 1}">'
+            f'{percent:.1f}%</progress></div>'
+        )
+
+    return f"""
+    <div class="analytics">
+        <h2>Audit outcome distribution</h2>
+        <div class="analytics-layout">
+            <div class="donut" aria-hidden="true"
+                 style="background:{gradient}">
+                <div class="donut-center">
+                    <strong>{total}</strong>
+                    <small>Records</small>
+                </div>
+            </div>
+            <div class="outcome-legend">
+                {"".join(legend)}
+            </div>
+        </div>
+    </div>
+    """
