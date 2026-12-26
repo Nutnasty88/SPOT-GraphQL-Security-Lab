@@ -37,3 +37,14 @@ def summarize_events(entries):
             for event in sorted(EVENTS)
         }
     }
+
+
+def summarize_validated_events(entries):
+    from audit_validation import valid_audit_entry
+
+    validated = (
+        entry if valid_audit_entry(entry) else None
+        for entry in entries
+    )
+
+    return summarize_events(validated)
