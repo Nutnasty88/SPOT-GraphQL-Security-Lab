@@ -1,6 +1,6 @@
 # SPOT GraphQL Security Lab
 
-Version: 0.2.0
+Version: 0.3.0 (Mad Hatter Edition)
 
 A local, defensive API security education project developed
 by Jason Schlagel (Nutnasty88).
@@ -33,8 +33,8 @@ using synthetic accounts and records.
 
 ## Validation Results
 
-- 175 automated tests passed
-- 54 SHA-256 file integrity checks passed
+- 233 automated tests passed
+- SHA-256 release integrity manifest
 - Local HTTP proxy and GraphQL communication verified
 
 ## Installation
@@ -89,3 +89,35 @@ GitHub: https://github.com/Nutnasty88
 
 Related project:
 https://github.com/Nutnasty88/NUTTZ-OS
+
+## Mad Hatter Edition
+
+Version 0.3.0 introduces:
+
+- Strict audit record validation.
+- Bounded local JSONL ingestion (1 MiB).
+- Privacy-preserving audit aggregation.
+- Custom Mad Hatter branding.
+- Visual outcome analytics.
+- Self-contained offline HTML reports.
+- Private file permissions and overwrite protection.
+- Print-optimized PDF presentation.
+- 233 passing automated tests.
+
+Generate a report from an existing local audit file:
+
+    python dashboard_export.py private/audit.jsonl --output private/dashboard.html
+
+Open the report:
+
+    xdg-open private/dashboard.html
+
+Use the browser's Save as PDF function for printable reports.
+
+### Reporting Limitations
+
+- Reports are static snapshots, not live monitoring.
+- Record validation does not establish authenticity.
+- Exported reports are not encrypted.
+- Single-page PDF rendering was verified with synthetic data.
+- Private research artifacts are excluded from Git.
