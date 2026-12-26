@@ -182,3 +182,158 @@ footer {
 .outcome.allowed { accent-color: var(--green); }
 .outcome.denied { accent-color: var(--pink); }
 .outcome.rejected { accent-color: #ffbc42; }
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+        color: #18202b;
+        padding: 0;
+        min-height: auto;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    header, section, .analytics, table {
+        break-inside: avoid;
+    }
+
+    header {
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+    }
+
+    .emblem {
+        width: 80px;
+        height: 80px;
+        filter: none;
+    }
+
+    h1 {
+        color: #315b00;
+        font-size: 28px;
+    }
+
+    section {
+        grid-template-columns: repeat(5, 1fr);
+        margin: 16px 0;
+        gap: 8px;
+    }
+
+    article, .analytics, table {
+        background: white;
+        border: 1px solid #d0d5dd;
+    }
+
+    article {
+        padding: 12px;
+    }
+
+    article h2 {
+        color: #315b00;
+        font-size: 28px;
+        margin: 8px 0;
+    }
+
+    .analytics {
+        padding: 16px;
+    }
+
+    .donut-center {
+        background: white;
+    }
+
+    .donut-center strong, td:nth-child(2) {
+        color: #315b00;
+    }
+
+    th, .subtitle {
+        color: #65349c;
+    }
+
+    td, th {
+        padding: 10px;
+    }
+
+    footer {
+        color: #444;
+    }
+}
+
+@media print {
+    :root {
+        color-scheme: light;
+    }
+
+    html {
+        background: white;
+    }
+
+    body {
+        font-size: 12px;
+    }
+
+    header {
+        gap: 16px;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+    }
+
+    header p {
+        margin: 6px 0;
+    }
+
+    .emblem {
+        width: 60px;
+        height: 60px;
+    }
+
+    section {
+        margin: 10px 0;
+    }
+
+    article {
+        padding: 8px;
+    }
+
+    .analytics {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    .analytics-layout {
+        gap: 24px;
+    }
+
+    .donut {
+        width: 140px;
+        height: 140px;
+    }
+
+    .donut-center {
+        width: 110px;
+        height: 110px;
+    }
+
+    .donut-center strong {
+        font-size: 32px;
+    }
+
+    h2 {
+        break-after: avoid;
+        margin: 8px 0;
+    }
+
+    th, td {
+        padding: 6px;
+    }
+
+    footer {
+        margin-top: 10px;
+        font-size: 10px;
+    }
+}
