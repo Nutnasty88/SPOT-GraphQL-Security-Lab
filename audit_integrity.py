@@ -32,3 +32,48 @@ def verify_fingerprint(raw, expected):
         fingerprint(raw),
         expected
     )
+
+
+def read_audit_snapshot(file_path):
+    """Read a bounded regular local audit snapshot."""
+
+    import os
+    import stat
+
+    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+    fd = os.open(file_path, flags)
+
+    try:
+        metadata = os.fstat(fd)
+
+        if not stat.S_ISREG(metadata.st_mode):
+            raise ValueError("A regular audit file is required")
+
+        if metadata.st_size > MAX_LOG_BYTES:
+            raise ValueError("Audit file exceeds size limit")
+
+        with os.fdopen(fd, "rb", closefd=False) as handle:
+            raw = handle.read(MAX_LOG_BYTES + 1)
+
+        if len(raw) > MAX_LOG_BYTES:
+            raise ValueError("Audit file exceeds size limit")
+
+        return raw
+
+    finally:
+        os.close(fd)
+
+
+def fingerprint_file(file_path):
+    """Fingerprint a local audit snapshot."""
+
+    return fingerprint(read_audit_snapshot(file_path))
+
+
+def verify_file(file_path, expected):
+    """Verify a local snapshot against a trusted fingerprint."""
+
+    return verify_fingerprint(
+        read_audit_snapshot(file_path),
+        expected
+    )
