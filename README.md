@@ -1,6 +1,6 @@
 # SPOT GraphQL Security Lab
 
-Version: 0.3.0 (Mad Hatter Edition)
+Version: 0.4.0 (Mad Hatter Edition)
 
 A local, defensive API security education project developed
 by Jason Schlagel (Nutnasty88).
@@ -33,7 +33,8 @@ using synthetic accounts and records.
 
 ## Validation Results
 
-- 233 automated tests passed
+- 338 automated tests passed
+- 21 additional subtests passed
 - SHA-256 release integrity manifest
 - Local HTTP proxy and GraphQL communication verified
 
@@ -44,10 +45,11 @@ Requires Python 3.12 or a compatible version.
     python3 -m venv .venv
     source .venv/bin/activate
     python -m pip install -r requirements.txt
+    python -m pip install pytest
 
 ## Run Tests
 
-    python -m unittest discover -v
+    python -m pytest -q
 
 ## Verify Evidence
 
@@ -72,7 +74,8 @@ Both modes remain bound to localhost.
 - No database encryption or schema migration framework
 - No public session-issuance endpoint
 - Broader HTTP protocol validation, total request deadlines and advanced resource accounting remain incomplete
-- Audit logs are not persistently stored or tamper-resistant
+- Audit logs are not automatically persisted or protected against tampering at creation time
+- Snapshot verification requires an independently trusted manifest
 - Not intended for production deployment
 
 ## Responsible Research
@@ -121,3 +124,66 @@ Use the browser's Save as PDF function for printable reports.
 - Exported reports are not encrypted.
 - Single-page PDF rendering was verified with synthetic data.
 - Private research artifacts are excluded from Git.
+
+
+## Mad Hatter Edition v0.4.0
+
+This release introduces local SHA-256 audit snapshot
+integrity verification.
+
+### New Capabilities
+
+- Bounded SHA-256 snapshot fingerprinting.
+- Regular-file validation and final-path symbolic link rejection.
+- Private JSON integrity manifests.
+- Atomic manifest publication and overwrite protection.
+- Strict manifest schema and duplicate field validation.
+- Standalone integrity CLI with documented exit codes.
+- Optional dashboard verification against a trusted manifest.
+- Single-read verification and report aggregation.
+- Dashboard export refusal on integrity mismatch.
+- 105 additional automated regression tests.
+
+### Create an Integrity Manifest
+
+    python audit_integrity_cli.py create private/audit.jsonl --output private/manifest.json
+
+### Verify an Audit Snapshot
+
+    python audit_integrity_cli.py verify private/audit.jsonl --manifest private/manifest.json
+
+CLI exit codes:
+
+| Code | Meaning |
+|---|---|
+| 0 | Manifest created or snapshot verified |
+| 1 | Snapshot integrity mismatch |
+| 2 | Input, argument, manifest or file error |
+
+### Generate a Verified Dashboard
+
+    python dashboard_export.py private/audit.jsonl --manifest private/manifest.json --output private/dashboard.html
+
+When no manifest is supplied, the dashboard explicitly
+identifies the snapshot as not verified.
+
+### Validation
+
+- 338 passing automated tests.
+- 21 additional passing subtests.
+- Zero observed regression failures.
+- Synthetic demonstration containing 160 validated records.
+- Single-page landscape browser print preview verified.
+- Private demonstration artifacts excluded from Git.
+
+### Integrity Limitations
+
+- SHA-256 comparison establishes consistency with a trusted
+  manifest, not authenticity or authorship.
+- Manifests are unsigned and must be trusted independently.
+- Verification applies only to the captured snapshot.
+- Reports and manifests are not encrypted.
+- File handling targets Linux-compatible environments.
+- Atomic manifest publication requires hard-link support.
+- This project remains intended for local defensive education,
+  not production deployment.
