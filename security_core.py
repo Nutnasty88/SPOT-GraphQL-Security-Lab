@@ -2,6 +2,7 @@ from session_manager import SessionManager
 from access_policy import can_view
 from record_repository import InMemoryRecordRepository, RecordRepository
 from safe_errors import format_error
+from role_policy import Role, Permission, has_permission
 
 
 class SecurityCore:
@@ -18,12 +19,27 @@ class SecurityCore:
         self.friends = {"alice": ["bob"]}
 
     def read_record(self, token, record_id):
-        user = self.sessions.validate(token)
+        if token is None:
+            user, role = None, Role.GUEST
+        else:
+            session = self.sessions.resolve_session(token)
 
-        if token is not None and user is None:
-            return {"error": format_error(PermissionError())}
+            if session is None:
+                return {"error": format_error(PermissionError())}
+
+            user, role = session
 
         record = self.repository.get(record_id)
+
+        if record is not None:
+            permission = (
+                Permission.READ_PUBLIC
+                if record["visibility"] == "public"
+                else Permission.READ_RECORD
+            )
+
+            if not has_permission(role, permission):
+                return {"error": format_error(PermissionError())}
 
         if record is None or not can_view(
             user,
@@ -37,7 +53,18 @@ class SecurityCore:
 
     def change_visibility(self, token, record_id, visibility):
         try:
-            user = self.sessions.validate(token)
+            session = self.sessions.resolve_session(token)
+
+            if session is None:
+                raise PermissionError("Access denied")
+
+            user, role = session
+
+            if not has_permission(
+                role, Permission.UPDATE_OWN_RECORD
+            ):
+                raise PermissionError("Access denied")
+
             updated = self.repository.change_visibility(
                 record_id, user, visibility
             )
