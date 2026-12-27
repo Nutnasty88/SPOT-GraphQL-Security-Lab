@@ -4,7 +4,16 @@ from pathlib import Path
 from audit_log import EVENTS, OUTCOMES
 
 
-def render_dashboard(report):
+def render_dashboard(report, *, integrity_verified=False):
+    if type(integrity_verified) is not bool:
+        raise ValueError("Invalid integrity status")
+
+    integrity_status = (
+        "VERIFIED against supplied manifest"
+        if integrity_verified
+        else "NOT VERIFIED - no manifest supplied"
+    )
+
     root = Path(__file__).resolve().parent
 
     css = (root / "audit_dashboard.css").read_text(
@@ -67,6 +76,7 @@ def render_dashboard(report):
 <h1>SPOT API Audit Dashboard</h1>
 <p class="subtitle">Mad Hatter Edition</p>
 <p>Local defensive audit summary</p>
+<p class="integrity-status">Snapshot integrity: {integrity_status}</p>
 </div>
 </header>
 <section>{card_html}</section>

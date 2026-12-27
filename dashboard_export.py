@@ -3,7 +3,9 @@ import os
 import sys
 
 from pathlib import Path
-from audit_reader import summarize_audit_file
+from audit_reader import summarize_jsonl
+from audit_integrity import read_audit_snapshot
+from audit_manifest import verify_snapshot_manifest
 from audit_dashboard import render_dashboard
 
 
@@ -13,6 +15,10 @@ def main(argv=None):
     )
     parser.add_argument("file", help="Local JSONL audit file")
     parser.add_argument("--output", required=True)
+    parser.add_argument(
+        "--manifest",
+        help="Verify snapshot against a trusted local manifest"
+    )
 
     args = parser.parse_args(argv)
 
@@ -22,8 +28,21 @@ def main(argv=None):
         if output.suffix.lower() != ".html":
             raise ValueError("Output must be an HTML file")
 
-        report = summarize_audit_file(args.file)
-        html = render_dashboard(report)
+        raw = read_audit_snapshot(args.file)
+        integrity_verified = False
+
+        if args.manifest is not None:
+            if not verify_snapshot_manifest(raw, args.manifest):
+                raise ValueError("Audit snapshot integrity mismatch")
+
+            integrity_verified = True
+
+        report = summarize_jsonl(raw)
+
+        html = render_dashboard(
+            report,
+            integrity_verified=integrity_verified
+        )
 
         fd = os.open(
             output,

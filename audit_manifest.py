@@ -142,13 +142,12 @@ def load_manifest(file_path):
     return validate_manifest(manifest)
 
 
-def verify_manifest(file_path, manifest_path):
-    """Compare a local snapshot with a trusted manifest."""
+def verify_snapshot_manifest(raw, manifest_path):
+    """Compare snapshot bytes with a trusted manifest."""
 
     from audit_integrity import verify_fingerprint
 
     manifest = load_manifest(manifest_path)
-    raw = read_audit_snapshot(file_path)
 
     if len(raw) != manifest["size_bytes"]:
         return False
@@ -157,3 +156,10 @@ def verify_manifest(file_path, manifest_path):
         raw,
         manifest["sha256"]
     )
+
+
+def verify_manifest(file_path, manifest_path):
+    """Compare a local snapshot with a trusted manifest."""
+
+    raw = read_audit_snapshot(file_path)
+    return verify_snapshot_manifest(raw, manifest_path)
