@@ -2,6 +2,8 @@ import hashlib
 import secrets
 import time
 
+from role_policy import Role
+
 
 class SessionManager:
 
@@ -16,20 +18,24 @@ class SessionManager:
     def _digest(self, token):
         return hashlib.sha256(token.encode()).hexdigest()
 
-    def create(self, user):
+    def create(self, user, *, role=Role.MEMBER):
         if not user:
             raise ValueError("User required")
+
+        if not isinstance(role, Role):
+            raise ValueError("Invalid role")
 
         token = secrets.token_urlsafe(32)
 
         self.sessions[self._digest(token)] = {
             "user": user,
+            "role": role,
             "expires": self.clock() + self.ttl
         }
 
         return token
 
-    def validate(self, token):
+    def resolve_session(self, token):
         if not isinstance(token, str) or not token:
             return None
 
@@ -43,7 +49,11 @@ class SessionManager:
             self.sessions.pop(key, None)
             return None
 
-        return session["user"]
+        return (session["user"], session["role"])
+
+    def validate(self, token):
+        session = self.resolve_session(token)
+        return session[0] if session else None
 
     def revoke(self, token):
         if isinstance(token, str):
