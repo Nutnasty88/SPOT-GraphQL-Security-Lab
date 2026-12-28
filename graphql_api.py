@@ -7,7 +7,6 @@ from graphql import (
 )
 from query_limits import prepare_document
 from graphql_errors import SafeGraphQLError, sanitize_result
-from safe_errors import format_error
 from audit_log import record_event, record_error
 
 
@@ -47,15 +46,15 @@ schema = build_schema("""
 def resolve_me(root, info):
     core = info.context["core"]
     token = info.context.get("token")
-    user = core.sessions.validate(token)
+    result = core.read_profile(token)
 
-    if user is None:
-        error = format_error(PermissionError())
+    if "error" in result:
+        error = result["error"]
         record_error("profile_access", error)
         raise SafeGraphQLError(error)
 
     record_event("profile_access", "allowed")
-    return {"username": user}
+    return result["data"]
 
 
 def resolve_record(root, info, recordId):

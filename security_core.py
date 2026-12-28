@@ -18,6 +18,19 @@ class SecurityCore:
 
         self.friends = {"alice": ["bob"]}
 
+    def read_profile(self, token):
+        session = self.sessions.resolve_session(token)
+
+        if session is None:
+            return {"error": format_error(PermissionError())}
+
+        user, role = session
+
+        if not has_permission(role, Permission.READ_PROFILE):
+            return {"error": format_error(PermissionError())}
+
+        return {"data": {"username": user}}
+
     def read_record(self, token, record_id):
         if token is None:
             user, role = None, Role.GUEST
