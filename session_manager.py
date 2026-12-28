@@ -93,6 +93,24 @@ class SessionManager:
 
             return new_token
 
+    def revoke_all(self, user):
+        """Remove all sessions belonging to a specified user."""
+
+        if not isinstance(user, str) or not user:
+            raise ValueError("Valid user required")
+
+        with self._lock:
+            matching = [
+                key
+                for key, session in self.sessions.items()
+                if session["user"] == user
+            ]
+
+            for key in matching:
+                self.sessions.pop(key, None)
+
+            return len(matching)
+
     def purge_expired(self):
         """Remove expired sessions and return the removal count."""
 
