@@ -1,6 +1,6 @@
 # SPOT GraphQL Security Lab — Step-by-step guide
 
-**Mad Hatter Edition v0.5.1** · Jason Schlagel (Nutnasty88)
+**Mad Hatter Edition v0.6.0** · Jason Schlagel (Nutnasty88)
 
 This guide is for the local educational lab on Linux (including Zorin OS and Ubuntu). Use synthetic data only. Keep the service on localhost; this is not a production deployment.
 
@@ -44,7 +44,7 @@ Expected: listed files show OK and pip reports no broken requirements. The check
 python -m pytest -q
 ```
 
-The [recorded v0.5.1 regression evidence](evidence/v0.5.1-regression-tests.txt) reports **431 passed, 21 subtests passed**. Your timing and output may differ; review any failures instead of treating a historical result as today's result.
+The [recorded v0.6.0 regression evidence](evidence/v0.6.0-regression-tests.txt) reports **476 passed, 21 subtests passed**. Your timing and output may differ; review any failures instead of treating a historical result as today's result.
 
 ## 5. Start the local API
 

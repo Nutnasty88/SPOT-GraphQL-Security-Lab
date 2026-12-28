@@ -4,17 +4,17 @@
 
 # SPOT GraphQL Security Lab
 
-### Mad Hatter Edition · v0.5.1
+### Mad Hatter Edition · v0.6.0
 
 **Defensive API security engineering, built around reproducible evidence.**
 
 Python 3.12 · GraphQL · SQLite · pytest · GitHub Actions
 
-[Release history](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases) · [Test evidence](evidence/v0.5.1-regression-tests.txt) · [CI workflow](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions) · [Author](https://github.com/Nutnasty88)
+[Release history](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases) · [Test evidence](evidence/v0.6.0-regression-tests.txt) · [CI workflow](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions) · [Author](https://github.com/Nutnasty88)
 
 | Automated tests | Additional subtests | v0.5.0 CI |
 | :---: | :---: | :---: |
-| **431 passed** | **21 passed** | [**Successful**](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52199541641) |
+| **476 passed** | **21 passed** | [**Successful**](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52199541641) |
 
 </div>
 
@@ -30,7 +30,7 @@ Developed by **Jason Schlagel (Nutnasty88)**.
 
 | Area | Implemented capabilities |
 | --- | --- |
-| Identity and sessions | Cryptographically random tokens, expiration, revocation and HTTP bearer-token authentication |
+| Identity and sessions | Cryptographically random tokens, hashed storage, expiration, rotation, account-wide revocation, session inventory, configurable session limits and HTTP bearer-token authentication |
 | Authorization | Server-side checks, deny-by-default role permissions, record ownership, visibility and mutation authorization |
 | Request handling | HTTP request validation, bounded GraphQL resource budgets, configurable socket inactivity timeout and sanitized errors |
 | Data integrity | Input validation, optional SQLite storage, parameterized database operations, constraints and cross-process persistence |
@@ -55,7 +55,24 @@ flowchart TD
 
 The report pipeline operates on an existing local audit snapshot; it is not a live monitoring service.
 
-## Latest milestone: v0.5.1 test infrastructure refactor
+## Latest milestone: v0.6.0 session lifecycle security
+
+- Thread-safe session management.
+- Explicit expired-session cleanup.
+- Atomic token rotation preserving identity, role and expiration.
+- Account-wide session revocation.
+- Credential-free active-session inventory.
+- Optional per-account active-session limits.
+- Security Core integration validation.
+- 45 additional automated tests compared with v0.5.1.
+- 476 passing tests and 21 passing subtests locally.
+- Remote CI verification pending.
+
+The new lifecycle operations are internal session-manager methods.
+Sessions remain in memory, and limits apply per manager instance.
+No new public session management endpoints are introduced.
+
+## Previous milestone: v0.5.1 test infrastructure refactor
 
 - Relocated 37 test modules into `tests/`.
 - Corrected relative paths in three test modules.
@@ -118,6 +135,8 @@ Both modes remain bound to localhost.
 | Mad Hatter v0.3.0 | 233 | — |
 | [v0.4.0](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases/tag/v0.4.0) | 338 | 21 |
 | [v0.5.0](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases/tag/v0.5.0) | 431 | 21 |
+
+The v0.6.0 local regression checkpoint contains 476 automated tests and 21 subtests. See [recorded regression evidence](evidence/v0.6.0-regression-tests.txt).
 
 The v0.5.0 release includes 93 additional automated tests compared with v0.4.0, including dedicated audit authorization coverage. Results are recorded checkpoints, not a guarantee of complete security.
 
