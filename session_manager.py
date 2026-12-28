@@ -111,6 +111,25 @@ class SessionManager:
 
             return len(matching)
 
+    def list_active(self, user):
+        """Return credential-free metadata for active user sessions."""
+
+        if not isinstance(user, str) or not user:
+            raise ValueError("Valid user required")
+
+        with self._lock:
+            now = self.clock()
+
+            return [
+                {
+                    "role": session["role"].value,
+                    "remaining_seconds": session["expires"] - now
+                }
+                for session in self.sessions.values()
+                if session["user"] == user
+                and session["expires"] > now
+            ]
+
     def purge_expired(self):
         """Remove expired sessions and return the removal count."""
 
