@@ -8,10 +8,24 @@ from role_policy import Role
 
 class SessionManager:
 
-    def __init__(self, ttl=900, clock=time.monotonic):
+    def __init__(
+        self,
+        ttl=900,
+        clock=time.monotonic,
+        *,
+        max_sessions_per_user=None
+    ):
         if ttl <= 0:
             raise ValueError("TTL must be positive")
 
+        if max_sessions_per_user is not None:
+            if (
+                type(max_sessions_per_user) is not int
+                or max_sessions_per_user <= 0
+            ):
+                raise ValueError("Session limit must be a positive integer")
+
+        self.max_sessions_per_user = max_sessions_per_user
         self.ttl = ttl
         self.clock = clock
         self.sessions = {}
@@ -28,12 +42,25 @@ class SessionManager:
             raise ValueError("Invalid role")
 
         with self._lock:
+            now = self.clock()
+
+            if self.max_sessions_per_user is not None:
+                active_count = sum(
+                    1
+                    for session in self.sessions.values()
+                    if session["user"] == user
+                    and session["expires"] > now
+                )
+
+                if active_count >= self.max_sessions_per_user:
+                    raise ValueError("Active session limit reached")
+
             token = secrets.token_urlsafe(32)
 
             self.sessions[self._digest(token)] = {
                 "user": user,
                 "role": role,
-                "expires": self.clock() + self.ttl
+                "expires": now + self.ttl
             }
 
             return token
