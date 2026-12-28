@@ -64,6 +64,35 @@ class SessionManager:
             with self._lock:
                 self.sessions.pop(self._digest(token), None)
 
+    def rotate(self, token):
+        """Replace a valid token without extending its lifetime."""
+
+        if not isinstance(token, str) or not token:
+            return None
+
+        with self._lock:
+            old_key = self._digest(token)
+            session = self.sessions.get(old_key)
+
+            if session is None:
+                return None
+
+            if self.clock() >= session["expires"]:
+                self.sessions.pop(old_key, None)
+                return None
+
+            while True:
+                new_token = secrets.token_urlsafe(32)
+                new_key = self._digest(new_token)
+
+                if new_key not in self.sessions:
+                    break
+
+            self.sessions[new_key] = dict(session)
+            self.sessions.pop(old_key)
+
+            return new_token
+
     def purge_expired(self):
         """Remove expired sessions and return the removal count."""
 
