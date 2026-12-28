@@ -59,7 +59,17 @@ The report pipeline operates on an existing local audit snapshot; it is not a li
 
 Mad Hatter v0.5.0 centralizes role permissions with a deny-by-default policy. Trusted roles are associated with authenticated sessions and enforced in the Security Core, GraphQL profile access and audit summary authorization. Record ownership and visibility checks still apply independently.
 
+## Dashboard screenshots
+
+Actual screenshots from the v0.4.0 synthetic 160-record audit demonstration (December 27, 2026). Browser and desktop chrome are excluded.
+
+![Mad Hatter dashboard overview](dashboard-overview.png)
+
+![Audit outcome distribution](dashboard-outcomes.png)
+
 ## Getting started
+
+**[Follow the detailed step-by-step setup and dashboard walkthrough →](GETTING_STARTED.md)**
 
 Requires Python 3.12 or a compatible version. All demonstrations are intended for localhost and synthetic data only.
 
