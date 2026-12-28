@@ -3,11 +3,17 @@ from access_policy import can_view
 from record_repository import InMemoryRecordRepository, RecordRepository
 from safe_errors import format_error
 from role_policy import Role, Permission, has_permission
+from audit_reader import summarize_audit_file
 
 
 class SecurityCore:
 
-    def __init__(self, repository: RecordRepository | None = None):
+    def __init__(
+        self,
+        repository: RecordRepository | None = None,
+        *,
+        audit_file=None
+    ):
         self.sessions = SessionManager()
 
         self.repository = (
@@ -17,6 +23,30 @@ class SecurityCore:
         )
 
         self.friends = {"alice": ["bob"]}
+        self._audit_file = audit_file
+
+    def read_audit_summary(self, token):
+        session = self.sessions.resolve_session(token)
+
+        if session is None:
+            return {"error": format_error(PermissionError())}
+
+        _, role = session
+
+        if not has_permission(
+            role, Permission.READ_AUDIT_SUMMARY
+        ):
+            return {"error": format_error(PermissionError())}
+
+        if self._audit_file is None:
+            return {"error": format_error(RuntimeError())}
+
+        try:
+            summary = summarize_audit_file(self._audit_file)
+            return {"data": summary}
+
+        except (ValueError, OSError):
+            return {"error": format_error(RuntimeError())}
 
     def read_profile(self, token):
         session = self.sessions.resolve_session(token)
