@@ -1,6 +1,7 @@
 import hashlib
 import secrets
 import time
+from threading import RLock
 
 from role_policy import Role
 
@@ -14,6 +15,7 @@ class SessionManager:
         self.ttl = ttl
         self.clock = clock
         self.sessions = {}
+        self._lock = RLock()
 
     def _digest(self, token):
         return hashlib.sha256(token.encode()).hexdigest()
@@ -25,31 +27,33 @@ class SessionManager:
         if not isinstance(role, Role):
             raise ValueError("Invalid role")
 
-        token = secrets.token_urlsafe(32)
+        with self._lock:
+            token = secrets.token_urlsafe(32)
 
-        self.sessions[self._digest(token)] = {
-            "user": user,
-            "role": role,
-            "expires": self.clock() + self.ttl
-        }
+            self.sessions[self._digest(token)] = {
+                "user": user,
+                "role": role,
+                "expires": self.clock() + self.ttl
+            }
 
-        return token
+            return token
 
     def resolve_session(self, token):
         if not isinstance(token, str) or not token:
             return None
 
-        key = self._digest(token)
-        session = self.sessions.get(key)
+        with self._lock:
+            key = self._digest(token)
+            session = self.sessions.get(key)
 
-        if session is None:
-            return None
+            if session is None:
+                return None
 
-        if self.clock() >= session["expires"]:
-            self.sessions.pop(key, None)
-            return None
+            if self.clock() >= session["expires"]:
+                self.sessions.pop(key, None)
+                return None
 
-        return (session["user"], session["role"])
+            return (session["user"], session["role"])
 
     def validate(self, token):
         session = self.resolve_session(token)
@@ -57,7 +61,25 @@ class SessionManager:
 
     def revoke(self, token):
         if isinstance(token, str):
-            self.sessions.pop(self._digest(token), None)
+            with self._lock:
+                self.sessions.pop(self._digest(token), None)
+
+    def purge_expired(self):
+        """Remove expired sessions and return the removal count."""
+
+        with self._lock:
+            now = self.clock()
+
+            expired = [
+                key
+                for key, session in self.sessions.items()
+                if now >= session["expires"]
+            ]
+
+            for key in expired:
+                self.sessions.pop(key, None)
+
+            return len(expired)
 
 
 if __name__ == "__main__":
