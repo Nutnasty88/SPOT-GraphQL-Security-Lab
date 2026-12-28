@@ -1,6 +1,6 @@
 # SPOT GraphQL Security Lab
 
-Version: 0.5.0 (Mad Hatter Edition)
+Version: 0.5.1 (Mad Hatter Edition)
 
 A local, defensive API security education project developed
 by Jason Schlagel (Nutnasty88).
@@ -235,3 +235,14 @@ to apply independently of role permissions.
 - Audit summary authorization does not establish log authenticity.
 - Passing tests demonstrate covered behavior, not complete security.
 - Intended for local defensive education, not production deployment.
+
+## Mad Hatter Edition v0.5.1
+
+### Test Infrastructure Refactor
+
+- Relocated all 37 test modules into the dedicated `tests/` directory.
+- Corrected project-relative paths in three test modules.
+- Added explicit pytest discovery configuration.
+- Preserved compatibility with GitHub Actions.
+- Verified 431 passing tests and 21 passing subtests.
+- No application logic or test assertions changed.

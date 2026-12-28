@@ -8,7 +8,7 @@ from pathlib import Path
 from audit_reader import MAX_LOG_BYTES
 
 
-SCRIPT = Path(__file__).with_name("audit_report.py")
+SCRIPT = Path(__file__).resolve().parent.parent.joinpath("audit_report.py")
 
 
 class AuditReportTests(unittest.TestCase):

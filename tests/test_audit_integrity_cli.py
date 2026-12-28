@@ -112,7 +112,7 @@ def test_cli_help():
 
 
 def test_cli_subprocess_exit_codes(tmp_path):
-    script = Path(__file__).with_name("audit_integrity_cli.py")
+    script = Path(__file__).resolve().parent.parent.joinpath("audit_integrity_cli.py")
 
     source = tmp_path / "audit.jsonl"
     source.write_bytes(b"original")

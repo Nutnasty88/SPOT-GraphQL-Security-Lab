@@ -16,7 +16,7 @@ class ProcessPersistenceTests(unittest.TestCase):
 
     @contextmanager
     def standalone_server(self, database):
-        script = Path(__file__).resolve().with_name(
+        script = Path(__file__).resolve().parent.parent.joinpath(
             "server.py"
         )
 
