@@ -1,6 +1,6 @@
 # SPOT GraphQL Security Lab
 
-Version: 0.4.0 (Mad Hatter Edition)
+Version: 0.5.0 (Mad Hatter Edition)
 
 A local, defensive API security education project developed
 by Jason Schlagel (Nutnasty88).
@@ -33,7 +33,7 @@ using synthetic accounts and records.
 
 ## Validation Results
 
-- 338 automated tests passed
+- 431 automated tests passed
 - 21 additional subtests passed
 - SHA-256 release integrity manifest
 - Local HTTP proxy and GraphQL communication verified
@@ -187,3 +187,51 @@ identifies the snapshot as not verified.
 - Atomic manifest publication requires hard-link support.
 - This project remains intended for local defensive education,
   not production deployment.
+
+
+## Mad Hatter Edition v0.5.0
+
+This release introduces centralized role-based access
+control (RBAC) for the local defensive API security lab.
+
+### New Capabilities
+
+- Immutable, deny-by-default role permission policy.
+- Trusted roles associated with authenticated sessions.
+- Security Core permission enforcement.
+- GraphQL profile authorization.
+- Auditor-only access to aggregate audit summaries.
+- Authorization regression testing.
+- Unauthorized audit requests rejected before file ingestion.
+
+### Permission Matrix
+
+| Permission | Guest | Member | Auditor |
+|---|---|---|---|
+| Read public information | Allow | Allow | Allow |
+| Read profile | Deny | Allow | Allow |
+| Read records | Deny | Allow | Deny |
+| Update own record | Deny | Allow | Deny |
+| Read audit summary | Deny | Deny | Allow |
+
+Unknown roles and permissions are denied by default.
+Record ownership and visibility restrictions continue
+to apply independently of role permissions.
+
+### Validation
+
+- 431 passing automated tests.
+- 21 additional passing subtests.
+- 93 additional tests compared with v0.4.0.
+- 11 dedicated audit authorization test cases.
+- Zero observed regression failures.
+- GitHub Actions regression workflow using Python 3.12
+  and pytest.
+
+### Limitations
+
+- Roles are managed within the local demonstration environment.
+- No production identity provider or role administration system.
+- Audit summary authorization does not establish log authenticity.
+- Passing tests demonstrate covered behavior, not complete security.
+- Intended for local defensive education, not production deployment.
