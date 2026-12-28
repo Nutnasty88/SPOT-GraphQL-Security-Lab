@@ -1,99 +1,146 @@
+<div align="center">
+
+<img src="assets/spot-mad-hatter.png" alt="SPOT Mad Hatter Edition artwork" width="220">
+
 # SPOT GraphQL Security Lab
 
-Version: 0.5.1 (Mad Hatter Edition)
+### Mad Hatter Edition · v0.5.1
 
-A local, defensive API security education project developed
-by Jason Schlagel (Nutnasty88).
+**Defensive API security engineering, built around reproducible evidence.**
+
+Python 3.12 · GraphQL · SQLite · pytest · GitHub Actions
+
+[Release history](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases) · [Test evidence](evidence/v0.5.1-regression-tests.txt) · [CI workflow](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions) · [Author](https://github.com/Nutnasty88)
+
+| Automated tests | Additional subtests | v0.5.0 CI |
+| :---: | :---: | :---: |
+| **431 passed** | **21 passed** | [**Successful**](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52199541641) |
+
+</div>
+
+> **Scope:** A local educational lab using synthetic accounts and records. It is not a production security platform or a claim of third-party vulnerabilities.
 
 ## Overview
 
-This project demonstrates how security controls can be
-implemented and validated in a Python GraphQL environment
-using synthetic accounts and records.
+SPOT is a hands-on demonstration of designing, implementing and validating security controls for a Python GraphQL API. It combines authentication, authorization, input and resource validation, local persistence and privacy-conscious audit reporting into one testable project.
 
-## Security Controls
+Developed by **Jason Schlagel (Nutnasty88)**.
 
-- Session expiration and revocation
-- Cryptographically random session tokens
-- Server-side authorization
-- Object ownership enforcement
-- Public, private and friends-only visibility
-- Data integrity and input validation
-- Error sanitization
-- Automated regression testing
-- HTTP bearer-token profile authentication
-- End-to-end GraphQL record and mutation authorization
-- HTTP request validation and centralized error sanitization
-- Bounded GraphQL query resource budgets
-- Configurable socket inactivity timeout
-- Data-minimized structured security audit events
-- Optional SQLite-backed record storage
-- Parameterized database operations and constraints
-- Verified persistence across independent server processes
+## What this project demonstrates
 
-## Validation Results
+| Area | Implemented capabilities |
+| --- | --- |
+| Identity and sessions | Cryptographically random tokens, expiration, revocation and HTTP bearer-token authentication |
+| Authorization | Server-side checks, deny-by-default role permissions, record ownership, visibility and mutation authorization |
+| Request handling | HTTP request validation, bounded GraphQL resource budgets, configurable socket inactivity timeout and sanitized errors |
+| Data integrity | Input validation, optional SQLite storage, parameterized database operations, constraints and cross-process persistence |
+| Audit and reporting | Data-minimized structured security events, validated aggregation, offline dashboards and trusted-manifest snapshot verification |
+| Quality assurance | Automated regression tests, recorded evidence, release checksums and continuous integration |
 
-- 431 automated tests passed
-- 21 additional subtests passed
-- SHA-256 release integrity manifest
-- Local HTTP proxy and GraphQL communication verified
+## Architecture at a glance
 
-## Installation
+```mermaid
+flowchart TD
+    A[Local HTTP client] --> B[HTTP request validation]
+    B --> C[GraphQL API]
+    C --> D[Security Core]
+    D --> E[Session and role policies]
+    D --> F[Ownership and visibility policies]
+    D --> G[Record repository]
+    G --> H[In-memory or SQLite storage]
+    D --> I[Structured audit events]
+    J[Local audit snapshot] --> K[Integrity verification and aggregation]
+    K --> L[Offline HTML report]
+```
 
-Requires Python 3.12 or a compatible version.
+The report pipeline operates on an existing local audit snapshot; it is not a live monitoring service.
 
-    python3 -m venv .venv
-    source .venv/bin/activate
-    python -m pip install -r requirements.txt
-    python -m pip install pytest
+## Latest milestone: v0.5.1 test infrastructure refactor
 
-## Run Tests
+- Relocated 37 test modules into `tests/`.
+- Corrected relative paths in three test modules.
+- Added explicit pytest discovery configuration.
+- Verified 431 tests and 21 subtests locally.
+- No application logic or test assertions changed.
+- Remote CI verification remains pending.
 
-    python -m pytest -q
+## Role-based access control
 
-## Verify Evidence
+Mad Hatter v0.5.0 centralizes role permissions with a deny-by-default policy. Trusted roles are associated with authenticated sessions and enforced in the Security Core, GraphQL profile access and audit summary authorization. Record ownership and visibility checks still apply independently.
 
-    sha256sum -c SHA256SUMS.txt
+## Dashboard screenshots
 
-## Run Local GraphQL Server
+Actual screenshots from the v0.4.0 synthetic 160-record audit demonstration (December 27, 2026). Browser and desktop chrome are excluded.
 
-    python server.py
+![Mad Hatter dashboard overview](dashboard-overview.png)
 
-The default demonstration server listens on 127.0.0.1:8766.
+![Audit outcome distribution](dashboard-outcomes.png)
 
-Optional persistent SQLite mode:
+## Getting started
 
-    python server.py --port 8767 --database lab.sqlite3
+**[Follow the detailed step-by-step setup and dashboard walkthrough →](GETTING_STARTED.md)**
+
+Requires Python 3.12 or a compatible version. All demonstrations are intended for localhost and synthetic data only.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install pytest
+```
+
+Run the regression suite:
+
+```bash
+python -m pytest -q
+```
+
+Start the local GraphQL server:
+
+```bash
+python server.py
+```
+
+Default address: `127.0.0.1:8766`.
+
+For optional persistent SQLite storage:
+
+```bash
+python server.py --port 8767 --database lab.sqlite3
+```
 
 Both modes remain bound to localhost.
 
-## Known Limitations
+## Evidence and validation
 
-- Synthetic accounts; sessions and friendship relationships remain in memory
-- No production authentication provider
-- No database encryption or schema migration framework
-- No public session-issuance endpoint
-- Broader HTTP protocol validation, total request deadlines and advanced resource accounting remain incomplete
-- Audit logs are not automatically persisted or protected against tampering at creation time
-- Snapshot verification requires an independently trusted manifest
-- Not intended for production deployment
+| Recorded checkpoint | Automated tests | Additional subtests |
+| --- | ---: | ---: |
+| Mad Hatter v0.3.0 | 233 | — |
+| [v0.4.0](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases/tag/v0.4.0) | 338 | 21 |
+| [v0.5.0](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases/tag/v0.5.0) | 431 | 21 |
 
-## Responsible Research
+The v0.5.0 release includes 93 additional automated tests compared with v0.4.0, including dedicated audit authorization coverage. Results are recorded checkpoints, not a guarantee of complete security.
 
-This project is intended for defensive education and
-authorized research. It contains no third-party proprietary
-source code, real customer data or confirmed third-party
-vulnerability findings.
+- [v0.5.0 regression output](evidence/v0.5.0-regression.txt)
+- [v0.4.0 regression output](evidence/v0.4.0-regression-tests.txt)
+- [Release CI run](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52199541641)
+- [Additional evidence](evidence/)
+- [SHA-256 manifest](SHA256SUMS.txt)
 
-## Author
+To check the file contents against the current manifest:
 
-Jason Schlagel
-GitHub: https://github.com/Nutnasty88
+```bash
+sha256sum -c SHA256SUMS.txt
+```
 
-Related project:
-https://github.com/Nutnasty88/NUTTZ-OS
+Checksums establish consistency with an independently trusted manifest, not authenticity.
 
-## Mad Hatter Edition
+## Release history and reporting
+
+<details>
+<summary>Expand detailed Mad Hatter release notes and reporting commands</summary>
+
+### Mad Hatter Edition
 
 Version 0.3.0 introduces:
 
@@ -117,7 +164,7 @@ Open the report:
 
 Use the browser's Save as PDF function for printable reports.
 
-### Reporting Limitations
+#### Reporting Limitations
 
 - Reports are static snapshots, not live monitoring.
 - Record validation does not establish authenticity.
@@ -126,12 +173,12 @@ Use the browser's Save as PDF function for printable reports.
 - Private research artifacts are excluded from Git.
 
 
-## Mad Hatter Edition v0.4.0
+### Mad Hatter Edition v0.4.0
 
 This release introduces local SHA-256 audit snapshot
 integrity verification.
 
-### New Capabilities
+#### New Capabilities
 
 - Bounded SHA-256 snapshot fingerprinting.
 - Regular-file validation and final-path symbolic link rejection.
@@ -144,11 +191,11 @@ integrity verification.
 - Dashboard export refusal on integrity mismatch.
 - 105 additional automated regression tests.
 
-### Create an Integrity Manifest
+#### Create an Integrity Manifest
 
     python audit_integrity_cli.py create private/audit.jsonl --output private/manifest.json
 
-### Verify an Audit Snapshot
+#### Verify an Audit Snapshot
 
     python audit_integrity_cli.py verify private/audit.jsonl --manifest private/manifest.json
 
@@ -160,14 +207,14 @@ CLI exit codes:
 | 1 | Snapshot integrity mismatch |
 | 2 | Input, argument, manifest or file error |
 
-### Generate a Verified Dashboard
+#### Generate a Verified Dashboard
 
     python dashboard_export.py private/audit.jsonl --manifest private/manifest.json --output private/dashboard.html
 
 When no manifest is supplied, the dashboard explicitly
 identifies the snapshot as not verified.
 
-### Validation
+#### Validation
 
 - 338 passing automated tests.
 - 21 additional passing subtests.
@@ -176,7 +223,7 @@ identifies the snapshot as not verified.
 - Single-page landscape browser print preview verified.
 - Private demonstration artifacts excluded from Git.
 
-### Integrity Limitations
+#### Integrity Limitations
 
 - SHA-256 comparison establishes consistency with a trusted
   manifest, not authenticity or authorship.
@@ -189,12 +236,12 @@ identifies the snapshot as not verified.
   not production deployment.
 
 
-## Mad Hatter Edition v0.5.0
+### Mad Hatter Edition v0.5.0
 
 This release introduces centralized role-based access
 control (RBAC) for the local defensive API security lab.
 
-### New Capabilities
+#### New Capabilities
 
 - Immutable, deny-by-default role permission policy.
 - Trusted roles associated with authenticated sessions.
@@ -204,7 +251,7 @@ control (RBAC) for the local defensive API security lab.
 - Authorization regression testing.
 - Unauthorized audit requests rejected before file ingestion.
 
-### Permission Matrix
+#### Permission Matrix
 
 | Permission | Guest | Member | Auditor |
 |---|---|---|---|
@@ -218,7 +265,7 @@ Unknown roles and permissions are denied by default.
 Record ownership and visibility restrictions continue
 to apply independently of role permissions.
 
-### Validation
+#### Validation
 
 - 431 passing automated tests.
 - 21 additional passing subtests.
@@ -228,7 +275,7 @@ to apply independently of role permissions.
 - GitHub Actions regression workflow using Python 3.12
   and pytest.
 
-### Limitations
+#### Limitations
 
 - Roles are managed within the local demonstration environment.
 - No production identity provider or role administration system.
@@ -236,13 +283,25 @@ to apply independently of role permissions.
 - Passing tests demonstrate covered behavior, not complete security.
 - Intended for local defensive education, not production deployment.
 
-## Mad Hatter Edition v0.5.1
+</details>
 
-### Test Infrastructure Refactor
+## Known limitations
 
-- Relocated all 37 test modules into the dedicated `tests/` directory.
-- Corrected project-relative paths in three test modules.
-- Added explicit pytest discovery configuration.
-- Preserved compatibility with GitHub Actions.
-- Verified 431 passing tests and 21 passing subtests.
-- No application logic or test assertions changed.
+- Synthetic accounts, in-memory sessions and friendship relationships, and no production identity provider or public session-issuance endpoint.
+- No database encryption or schema migration framework.
+- Broader HTTP protocol validation, total request deadlines and advanced resource accounting remain incomplete.
+- Audit logs are not automatically persisted or protected from tampering at creation time.
+- Reports and manifests are not encrypted; unsigned manifests require independent trust.
+- This project is intended for local defensive education, not production deployment.
+
+## Responsible research
+
+This repository contains synthetic data and defensive demonstrations. It contains no third-party proprietary source code, real customer data, or confirmed third-party vulnerability findings. Research involving external systems requires appropriate authorization.
+
+## Author and related work
+
+**Jason Schlagel** · Independent software developer and defensive security researcher
+
+- [GitHub profile](https://github.com/Nutnasty88)
+- [Technical portfolio](https://github.com/Nutnasty88/jasonschlagel)
+- [NUTTZ-OS](https://github.com/Nutnasty88/NUTTZ-OS)
