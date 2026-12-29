@@ -14,7 +14,7 @@ Python 3.12 · GraphQL · SQLite · pytest · GitHub Actions
 
 | Automated tests | Additional subtests | v0.8.0 CI |
 | :---: | :---: | :---: |
-| **538 passed** | **69 passed** | Pending |
+| **538 passed** | **69 passed** | [**Successful**](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52574820420) |
 
 </div>
 
