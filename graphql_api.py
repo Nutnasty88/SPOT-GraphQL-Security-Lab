@@ -6,6 +6,12 @@ from graphql import (
     GraphQLError
 )
 from query_limits import prepare_document
+from execution_budget import (
+    ResolverBudget,
+    ResolverBudgetMiddleware
+)
+
+MAX_RESOLVER_CALLS = 32
 from graphql_errors import SafeGraphQLError, sanitize_result
 from audit_log import record_event, record_error
 
@@ -120,6 +126,13 @@ def execute_query(core, query, token=None):
             ExecutionResult(errors=errors)
         )
 
+    operation = document.definitions[0]
+    middleware = None
+
+    if operation.operation.value == "query":
+        budget = ResolverBudget(MAX_RESOLVER_CALLS)
+        middleware = [ResolverBudgetMiddleware(budget)]
+
     result = execute_sync(
         schema,
         document,
@@ -127,6 +140,7 @@ def execute_query(core, query, token=None):
             "health": "ok",
             "service": "SPOT GraphQL Lab"
         },
+        middleware=middleware,
         context_value={
             "core": core,
             "token": token

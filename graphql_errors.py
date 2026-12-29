@@ -1,5 +1,6 @@
 from graphql import build_schema, graphql_sync, GraphQLError
 from safe_errors import format_error
+from execution_budget import ResolverBudgetExceeded
 import json
 
 
@@ -40,7 +41,10 @@ def sanitize_result(result):
                 }
             }
         else:
-            if error.path is None:
+            if (
+                error.path is None
+                or isinstance(original, ResolverBudgetExceeded)
+            ):
                 details = format_error(ValueError())
             else:
                 details = format_error(original or error)
