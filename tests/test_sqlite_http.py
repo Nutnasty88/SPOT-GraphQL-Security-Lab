@@ -190,5 +190,51 @@ class SQLiteHTTPTests(unittest.TestCase):
         )
 
 
+    def test_multiple_mutations_preserve_database_after_restart(self):
+        repository = SQLiteRecordRepository(self.database)
+        original = repository.get("workout-1")
+
+        result = self.request(
+            """
+            mutation {
+                first: changeVisibility(
+                    recordId: "workout-1"
+                    visibility: PUBLIC
+                ) { visibility }
+                second: changeVisibility(
+                    recordId: "workout-1"
+                    visibility: FRIENDS
+                ) { visibility }
+            }
+            """,
+            self.alice
+        )
+
+        self.assertIsNone(result.get("data"))
+        self.assertEqual(
+            result["errors"][0]["message"],
+            "Invalid request"
+        )
+        self.assertTrue(
+            result["errors"][0]["extensions"]["reference"]
+        )
+
+        reopened = SQLiteRecordRepository(self.database)
+
+        self.assertEqual(
+            reopened.get("workout-1"), original
+        )
+
+        self.stop_server()
+        self.start_server()
+
+        token = self.server.core.sessions.create("alice")
+        result = self.read(token)
+
+        self.assertEqual(
+            result["data"]["record"], original
+        )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

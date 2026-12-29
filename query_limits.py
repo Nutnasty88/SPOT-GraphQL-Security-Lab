@@ -6,6 +6,7 @@ MAX_QUERY_BYTES = 4096
 MAX_QUERY_TOKENS = 256
 MAX_FIELDS = 32
 MAX_DEPTH = 6
+MAX_MUTATION_ROOT_FIELDS = 1
 
 
 def prepare_document(query):
@@ -27,6 +28,13 @@ def prepare_document(query):
 
     if not isinstance(operation, OperationDefinitionNode):
         raise GraphQLError("Invalid request")
+
+    if (
+        operation.operation.value == "mutation"
+        and len(operation.selection_set.selections)
+        > MAX_MUTATION_ROOT_FIELDS
+    ):
+        raise GraphQLError("Mutation field limit exceeded")
 
     stack = [
         (operation.selection_set, 1)

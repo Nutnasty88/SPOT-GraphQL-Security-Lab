@@ -160,5 +160,34 @@ class SQLiteIntegrationTests(unittest.TestCase):
         self.assert_persisted_unchanged()
 
 
+    def test_multiple_mutations_preserve_database(self):
+        result = execute_query(
+            self.core,
+            """
+            mutation {
+                first: changeVisibility(
+                    recordId: "workout-1"
+                    visibility: PUBLIC
+                ) { visibility }
+                second: changeVisibility(
+                    recordId: "workout-1"
+                    visibility: FRIENDS
+                ) { visibility }
+            }
+            """,
+            self.alice
+        )
+
+        self.assertIsNone(result.get("data"))
+        self.assertEqual(
+            result["errors"][0]["message"],
+            "Invalid request"
+        )
+        self.assertTrue(
+            result["errors"][0]["extensions"]["reference"]
+        )
+        self.assert_persisted_unchanged()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

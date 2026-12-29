@@ -305,5 +305,42 @@ class HTTPServerTests(unittest.TestCase):
         self.assertEqual(status, 404)
 
 
+    def test_http_multiple_mutations_rejected(self):
+        core = self.server.core
+        token = core.sessions.create("alice")
+        original = core.repository.get("workout-1")
+
+        status, body = self.request(
+            """
+            mutation {
+                first: changeVisibility(
+                    recordId: "workout-1"
+                    visibility: PUBLIC
+                ) { visibility }
+                second: changeVisibility(
+                    recordId: "workout-1"
+                    visibility: FRIENDS
+                ) { visibility }
+            }
+            """,
+            authorization=f"Bearer {token}"
+        )
+
+        result = json.loads(body)
+
+        self.assertEqual(status, 200)
+        self.assertIsNone(result.get("data"))
+        self.assertEqual(
+            result["errors"][0]["message"],
+            "Invalid request"
+        )
+        self.assertTrue(
+            result["errors"][0]["extensions"]["reference"]
+        )
+        self.assertEqual(
+            core.repository.get("workout-1"), original
+        )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
