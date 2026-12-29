@@ -4,17 +4,17 @@
 
 # SPOT GraphQL Security Lab
 
-### Mad Hatter Edition · v0.7.0
+### Mad Hatter Edition · v0.8.0
 
 **Defensive API security engineering, built around reproducible evidence.**
 
 Python 3.12 · GraphQL · SQLite · pytest · GitHub Actions
 
-[Release history](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases) · [Test evidence](evidence/v0.7.0-regression-tests.txt) · [CI workflow](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions) · [Author](https://github.com/Nutnasty88)
+[Release history](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases) · [Test evidence](evidence/v0.8.0-regression-tests.txt) · [CI workflow](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions) · [Author](https://github.com/Nutnasty88)
 
-| Automated tests | Additional subtests | v0.7.0 CI |
+| Automated tests | Additional subtests | v0.8.0 CI |
 | :---: | :---: | :---: |
-| **504 passed** | **31 passed** | [**Successful**](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52510705217) |
+| **538 passed** | **69 passed** | Pending |
 
 </div>
 
@@ -55,7 +55,23 @@ flowchart TD
 
 The report pipeline operates on an existing local audit snapshot; it is not a live monitoring service.
 
-## Latest milestone: v0.7.0 HTTP transport security hardening
+## Latest milestone: v0.8.0 resolver execution security
+
+- Per-query resolver-call accounting and enforcement.
+- Configurable limits from 1 to 32 calls.
+- Default budget of 32 resolver calls.
+- Independent budgets for each query.
+- Sanitized budget exhaustion errors.
+- Real loopback HTTP enforcement tests.
+- 538 passing automated tests and 69 passing subtests.
+- 34 additional automated tests compared with v0.7.0.
+- [Recorded regression evidence](evidence/v0.8.0-regression-tests.txt).
+
+Resolver budgets count query resolver calls, not elapsed
+execution time, CPU usage, memory usage or I/O costs.
+Mutation execution is outside this budget.
+
+## Previous milestone: v0.7.0 HTTP transport security hardening
 
 - Absolute HTTP request reception deadlines.
 - Monotonic clock and deadline-aware socket reads.
@@ -140,6 +156,19 @@ python server.py --port 8767 --database lab.sqlite3
 
 Both modes remain bound to localhost.
 
+Configure the query resolver budget:
+
+```bash
+python server.py --max-resolver-calls 16
+```
+
+- Default resolver budget: 32 calls.
+- Accepted range: 1–32 calls.
+- The configurable budget applies to GraphQL queries.
+- Mutations are excluded from this resolver budget.
+- Resolver budgets do not enforce execution timeouts.
+
+
 ## Evidence and validation
 
 | Recorded checkpoint | Automated tests | Additional subtests |
@@ -150,6 +179,7 @@ Both modes remain bound to localhost.
 | v0.5.1 | 431 | 21 |
 | v0.6.0 | 476 | 21 |
 | v0.7.0 | 504 | 31 |
+| v0.8.0 | 538 | 69 |
 
 The v0.7.0 regression checkpoint contains 504 automated tests and 31 subtests. See [recorded regression evidence](evidence/v0.7.0-regression-tests.txt).
 

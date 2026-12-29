@@ -1,6 +1,6 @@
 # SPOT GraphQL Security Lab — Step-by-step guide
 
-**Mad Hatter Edition v0.7.0** · Jason Schlagel (Nutnasty88)
+**Mad Hatter Edition v0.8.0** · Jason Schlagel (Nutnasty88)
 
 This guide is for the local educational lab on Linux (including Zorin OS and Ubuntu). Use synthetic data only. Keep the service on localhost; this is not a production deployment.
 
@@ -44,7 +44,7 @@ Expected: listed files show OK and pip reports no broken requirements. The check
 python -m pytest -q
 ```
 
-The [recorded v0.7.0 regression evidence](evidence/v0.7.0-regression-tests.txt) reports **504 passed, 31 subtests passed**. Your timing and output may differ; review any failures instead of treating a historical result as today's result.
+The [recorded v0.8.0 regression evidence](evidence/v0.8.0-regression-tests.txt) reports **538 passed, 69 subtests passed**. Your timing and output may differ; review any failures instead of treating a historical result as today's result.
 
 ## 5. Start the local API
 
@@ -83,6 +83,23 @@ python server.py --connection-timeout 3 --request-deadline 10
 - Both values must be positive and finite.
 
 These example settings do not impose GraphQL execution or response-writing deadlines.
+
+## Configure the query resolver budget
+
+Stop any running lab server with Ctrl+C before starting
+another instance on the same port.
+
+```bash
+python server.py --max-resolver-calls 16
+```
+
+- Default budget: 32 resolver calls per query.
+- Accepted range: 1–32 calls.
+- Each query receives an independent budget.
+- Budget exhaustion produces sanitized GraphQL errors.
+- Mutations are excluded from this budget.
+- Resolver budgets do not limit elapsed execution time,
+  CPU usage, memory usage or individual resolver costs.
 
 ## 6. Optional: choose persistent SQLite storage
 
@@ -155,7 +172,7 @@ Use the browser's Print dialog and select Save as PDF to create a printable copy
 
 - [Project overview](README.md)
 - [Release v0.5.1](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases/tag/v0.5.1)
-- [Regression evidence](evidence/v0.7.0-regression-tests.txt)
+- [Regression evidence](evidence/v0.8.0-regression-tests.txt)
 - [CI workflow](.github/workflows/ci.yml)
 
 The release evidence and the historical screenshots are recorded artifacts. This guide's commands were checked against the repository implementation and test expectations; this documentation update does not represent a new executed regression run.

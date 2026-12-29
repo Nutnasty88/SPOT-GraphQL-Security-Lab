@@ -2,6 +2,30 @@
 
 All notable release changes are documented here.
 
+## v0.8.0 — Mad Hatter Resolver Execution Security
+
+### Added
+
+- Per-query resolver execution budgets.
+- Configurable limits from 1 to 32 resolver calls.
+- Independent budgets for each query.
+- CLI configuration and HTTP enforcement.
+- Strict configuration validation.
+- Sanitized budget exhaustion errors.
+
+### Validation
+
+- 538 passing automated tests.
+- 69 passing subtests.
+- 34 additional tests compared with v0.7.0.
+- Release CI verification pending.
+
+### Known limitations
+
+- Query resolver limits do not cover mutations.
+- Execution time and individual resolver costs are not bounded.
+- Intended for local defensive education.
+
 ## v0.7.0 — Mad Hatter HTTP Transport Security
 
 ### Added
