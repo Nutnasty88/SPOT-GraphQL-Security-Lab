@@ -4,17 +4,17 @@
 
 # SPOT GraphQL Security Lab
 
-### Mad Hatter Edition · v0.8.0
+### Mad Hatter Edition · v0.9.0
 
 **Defensive API security engineering, built around reproducible evidence.**
 
 Python 3.12 · GraphQL · SQLite · pytest · GitHub Actions
 
-[Release history](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases) · [Test evidence](evidence/v0.8.0-regression-tests.txt) · [CI workflow](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions) · [Author](https://github.com/Nutnasty88)
+[Release history](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases) · [Test evidence](evidence/v0.9.0-regression-tests.txt) · [CI workflow](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions) · [Author](https://github.com/Nutnasty88)
 
-| Automated tests | Additional subtests | v0.8.0 CI |
+| Automated tests | Additional subtests | v0.9.0 CI |
 | :---: | :---: | :---: |
-| **538 passed** | **69 passed** | [**Successful**](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52574820420) |
+| **557 passed** | **69 passed** | Pending |
 
 </div>
 
@@ -55,7 +55,24 @@ flowchart TD
 
 The report pipeline operates on an existing local audit snapshot; it is not a live monitoring service.
 
-## Latest milestone: v0.8.0 resolver execution security
+## Latest milestone: v0.9.0 mutation security and audit hardening
+
+- Single top-level mutation field enforced before execution.
+- Repeated, aliased and skipped root fields count toward the limit.
+- Nested mutation response fields remain supported.
+- Rejected requests leave tested in-memory and SQLite records unchanged.
+- HTTP and SQLite restart regression validation.
+- Dedicated privacy-conscious mutation preflight audit events.
+- Correlation between sanitized client errors and audit references.
+- Validated audit summary and dashboard compatibility.
+- 557 passing automated tests and 69 passing subtests.
+- 19 additional automated tests compared with v0.8.0.
+- [Recorded regression evidence](evidence/v0.9.0-regression-tests.txt).
+
+Mutation preflight validation is a structural request limit,
+not a general transaction rollback or execution-time guarantee.
+
+## Previous milestone: v0.8.0 resolver execution security
 
 - Per-query resolver-call accounting and enforcement.
 - Configurable limits from 1 to 32 calls.
@@ -166,6 +183,7 @@ python server.py --max-resolver-calls 16
 - Accepted range: 1–32 calls.
 - The configurable budget applies to GraphQL queries.
 - Mutations are excluded from this resolver budget.
+- Mutations instead have a single-root-field preflight limit that also counts skipped and metadata fields.
 - Resolver budgets do not enforce execution timeouts.
 
 
@@ -180,6 +198,7 @@ python server.py --max-resolver-calls 16
 | v0.6.0 | 476 | 21 |
 | v0.7.0 | 504 | 31 |
 | v0.8.0 | 538 | 69 |
+| v0.9.0 | 557 | 69 |
 
 The v0.7.0 regression checkpoint contains 504 automated tests and 31 subtests. See [recorded regression evidence](evidence/v0.7.0-regression-tests.txt).
 

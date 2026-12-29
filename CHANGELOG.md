@@ -2,6 +2,35 @@
 
 All notable release changes are documented here.
 
+## v0.9.0 — Mad Hatter Mutation Security and Audit Hardening
+
+### Added
+
+- Single-root mutation preflight validation.
+- Structural counting of repeated, aliased and skipped root fields.
+- Rejection before mutation resolver execution.
+- In-memory, HTTP and persistent SQLite regression coverage.
+- Persistent record verification after HTTP server restart.
+- Dedicated mutation preflight rejection audit event.
+- Sanitized client-error and audit-reference correlation.
+- Audit summary and dashboard compatibility.
+
+### Validation
+
+- 557 passing automated tests.
+- 69 passing subtests.
+- 19 additional automated tests compared with v0.8.0.
+- Release preparation CI verification pending.
+
+### Known limitations
+
+- The single-root policy counts metadata and skipped fields.
+- Query resolver-call budgets remain query-only.
+- General transaction rollback is not implemented.
+- Execution time, CPU, memory and individual resolver costs are not bounded.
+- Audit records are not tamper-resistant at creation time.
+- Intended for localhost defensive education.
+
 ## v0.8.0 — Mad Hatter Resolver Execution Security
 
 ### Added
