@@ -7,15 +7,35 @@ import json
 import math
 import logging
 import argparse
+import io
+import time
+from request_deadline import DeadlineSocketReader
 
 DEFAULT_CONNECTION_TIMEOUT = 5.0
+DEFAULT_REQUEST_DEADLINE = 10.0
 
 
 class Handler(BaseHTTPRequestHandler):
 
     def setup(self):
         self.timeout = self.server.connection_timeout
+        deadline = (
+            time.monotonic() + self.server.request_deadline
+        )
+
         super().setup()
+
+        original_reader = self.rfile
+
+        self.rfile = io.BufferedReader(
+            DeadlineSocketReader(
+                self.connection,
+                deadline=deadline,
+                inactivity_timeout=self.timeout
+            )
+        )
+
+        original_reader.close()
 
     def send_json_response(self, status, payload, close=False):
         body = json.dumps(payload).encode("utf-8")
@@ -158,7 +178,8 @@ def create_server(
     port=8766,
     core=None,
     connection_timeout=DEFAULT_CONNECTION_TIMEOUT,
-    database_path=None
+    database_path=None,
+    request_deadline=DEFAULT_REQUEST_DEADLINE
 ):
     if (
         isinstance(connection_timeout, bool)
@@ -167,6 +188,14 @@ def create_server(
         or connection_timeout <= 0
     ):
         raise ValueError("Invalid connection timeout")
+    if (
+        isinstance(request_deadline, bool)
+        or not isinstance(request_deadline, (int, float))
+        or not math.isfinite(request_deadline)
+        or request_deadline <= 0
+    ):
+        raise ValueError("Invalid request deadline")
+
     if core is not None and database_path is not None:
         raise ValueError(
             "Specify either core or database_path, not both"
@@ -181,6 +210,7 @@ def create_server(
             )
 
         server.connection_timeout = connection_timeout
+        server.request_deadline = request_deadline
         server.core = SecurityCore() if core is None else core
         return server
 
