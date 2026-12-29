@@ -18,7 +18,7 @@ All notable release changes are documented here.
 - 31 passing subtests.
 - 28 additional tests compared with v0.6.0.
 - Zero observed regression failures in local validation.
-- Remote CI verification pending.
+- [GitHub Actions CI run #9 passed](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52510705217).
 
 ### Known limitations
 

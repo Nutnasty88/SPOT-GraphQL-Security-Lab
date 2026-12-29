@@ -14,7 +14,7 @@ Python 3.12 · GraphQL · SQLite · pytest · GitHub Actions
 
 | Automated tests | Additional subtests | v0.7.0 CI |
 | :---: | :---: | :---: |
-| **504 passed** | **31 passed** | Pending |
+| **504 passed** | **31 passed** | [**Successful**](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52510705217) |
 
 </div>
 
@@ -65,7 +65,7 @@ The report pipeline operates on an existing local audit snapshot; it is not a li
 - [20 consecutive successful stability runs](evidence/v0.7.0-deadline-stability.txt), covering 300 deadline test executions.
 - 504 passing tests and 31 passing subtests.
 - 28 additional tests compared with v0.6.0.
-- Remote CI verification pending.
+- [GitHub Actions CI run #9 passed](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52510705217).
 
 ## Previous milestone: v0.6.0 session lifecycle security
 
@@ -159,7 +159,7 @@ The v0.5.0 release includes 93 additional automated tests compared with v0.4.0, 
 
 - [v0.5.0 regression output](evidence/v0.5.0-regression.txt)
 - [v0.4.0 regression output](evidence/v0.4.0-regression-tests.txt)
-- [Release CI run](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52199541641)
+- [v0.5.0 release CI run](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52199541641)
 - [Additional evidence](evidence/)
 - [SHA-256 manifest](SHA256SUMS.txt)
 
