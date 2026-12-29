@@ -234,11 +234,35 @@ def main(argv=None):
         help="Optional path to a SQLite database"
     )
 
+    parser.add_argument(
+        "--connection-timeout",
+        type=float,
+        default=DEFAULT_CONNECTION_TIMEOUT,
+        help="Socket inactivity timeout in seconds"
+    )
+
+    parser.add_argument(
+        "--request-deadline",
+        type=float,
+        default=DEFAULT_REQUEST_DEADLINE,
+        help="Absolute request reception deadline in seconds"
+    )
+
     args = parser.parse_args(argv)
+
+    for value in (
+        args.connection_timeout,
+        args.request_deadline
+    ):
+        if not math.isfinite(value) or value <= 0:
+            parser.error("Timeouts must be positive finite numbers")
+
 
     with create_server(
         port=args.port,
-        database_path=args.database
+        database_path=args.database,
+        connection_timeout=args.connection_timeout,
+        request_deadline=args.request_deadline
     ) as server:
         print(
             f"SPOT GraphQL Lab: "

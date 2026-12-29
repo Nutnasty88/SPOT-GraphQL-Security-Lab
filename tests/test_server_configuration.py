@@ -1,7 +1,7 @@
 import io
 import unittest
 
-from contextlib import redirect_stdout
+from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -104,7 +104,10 @@ class ServerConfigurationTests(unittest.TestCase):
         factory, output = self.run_cli([])
 
         factory.assert_called_once_with(
-            port=8766, database_path=None
+            port=8766,
+            database_path=None,
+            connection_timeout=5.0,
+            request_deadline=10.0
         )
 
         self.assertIn("Storage mode: in-memory", output)
@@ -118,10 +121,41 @@ class ServerConfigurationTests(unittest.TestCase):
         ])
 
         factory.assert_called_once_with(
-            port=8767, database_path=database
+            port=8767,
+            database_path=database,
+            connection_timeout=5.0,
+            request_deadline=10.0
         )
 
         self.assertIn("Storage mode: SQLite", output)
+
+    def test_cli_custom_timeout_configuration(self):
+        factory, _ = self.run_cli([
+            "--connection-timeout", "2.5",
+            "--request-deadline", "7.5"
+        ])
+
+        factory.assert_called_once_with(
+            port=8766,
+            database_path=None,
+            connection_timeout=2.5,
+            request_deadline=7.5
+        )
+
+    def test_cli_invalid_timeouts_rejected(self):
+        for option in [
+            "--connection-timeout",
+            "--request-deadline"
+        ]:
+            for value in ["0", "-1", "nan", "inf", "invalid"]:
+                with self.subTest(option=option, value=value):
+                    with patch("server.create_server") as factory:
+                        with redirect_stderr(io.StringIO()):
+                            with self.assertRaises(SystemExit) as result:
+                                main([option, value])
+
+                        self.assertEqual(result.exception.code, 2)
+                        factory.assert_not_called()
 
     def test_cli_help_does_not_start_server(self):
         with patch("server.logging.basicConfig"):
