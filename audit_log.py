@@ -10,7 +10,8 @@ logger = logging.getLogger("spot.security.audit")
 EVENTS = {
     "profile_access",
     "record_read",
-    "visibility_change"
+    "visibility_change",
+    "mutation_preflight"
 }
 
 OUTCOMES = {

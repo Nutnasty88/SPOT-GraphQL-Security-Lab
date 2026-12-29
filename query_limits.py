@@ -9,6 +9,10 @@ MAX_DEPTH = 6
 MAX_MUTATION_ROOT_FIELDS = 1
 
 
+class MutationPreflightError(GraphQLError):
+    """Mutation request rejected before execution."""
+
+
 def prepare_document(query):
     if not isinstance(query, str) or not query.strip():
         raise GraphQLError("Invalid request")
@@ -34,7 +38,7 @@ def prepare_document(query):
         and len(operation.selection_set.selections)
         > MAX_MUTATION_ROOT_FIELDS
     ):
-        raise GraphQLError("Mutation field limit exceeded")
+        raise MutationPreflightError("Mutation field limit exceeded")
 
     stack = [
         (operation.selection_set, 1)

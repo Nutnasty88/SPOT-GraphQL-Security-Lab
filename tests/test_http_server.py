@@ -342,5 +342,75 @@ class HTTPServerTests(unittest.TestCase):
         )
 
 
+    def test_http_mutation_preflight_audit_correlation(self):
+        core = self.server.core
+        token = core.sessions.create("alice")
+        original = core.repository.get("workout-1")
+
+        with self.assertLogs(
+            "spot.security.audit", level="INFO"
+        ) as logs:
+
+            status, body = self.request(
+                """
+                mutation {
+                    first: changeVisibility(
+                        recordId: "workout-1"
+                        visibility: PUBLIC
+                    ) { visibility }
+
+                    second: changeVisibility(
+                        recordId: "workout-1"
+                        visibility: FRIENDS
+                    ) { visibility }
+                }
+                """,
+                authorization=f"Bearer {token}"
+            )
+
+        result = json.loads(body)
+
+        self.assertEqual(status, 200)
+        self.assertIsNone(result.get("data"))
+        self.assertEqual(
+            result["errors"][0]["message"],
+            "Invalid request"
+        )
+
+        self.assertEqual(len(logs.records), 1)
+
+        entry = json.loads(
+            logs.records[0].getMessage()
+        )
+
+        self.assertEqual(
+            entry["event"], "mutation_preflight"
+        )
+        self.assertEqual(entry["outcome"], "rejected")
+        self.assertEqual(
+            entry["reference"],
+            result["errors"][0]["extensions"]["reference"]
+        )
+
+        self.assertEqual(
+            set(entry),
+            {"timestamp", "event", "outcome", "reference"}
+        )
+
+        serialized = json.dumps(entry)
+
+        for sensitive in (
+            token,
+            "alice",
+            "workout-1",
+            "changeVisibility"
+        ):
+            self.assertFalse(sensitive in serialized)
+
+        self.assertEqual(
+            core.repository.get("workout-1"), original
+        )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

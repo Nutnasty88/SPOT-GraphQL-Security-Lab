@@ -5,7 +5,10 @@ from graphql import (
     ExecutionResult,
     GraphQLError
 )
-from query_limits import prepare_document
+from query_limits import (
+    prepare_document,
+    MutationPreflightError
+)
 from execution_budget import (
     ResolverBudget,
     ResolverBudgetMiddleware,
@@ -118,6 +121,19 @@ def execute_query(
     )
     try:
         document = prepare_document(query)
+    except MutationPreflightError as error:
+        response = sanitize_result(
+            ExecutionResult(errors=[error])
+        )
+
+        record_event(
+            "mutation_preflight",
+            "rejected",
+            reference=response["errors"][0]["extensions"]["reference"]
+        )
+
+        return response
+
     except (GraphQLError, RecursionError, UnicodeError):
         return sanitize_result(
             ExecutionResult(
