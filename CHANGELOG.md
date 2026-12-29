@@ -20,7 +20,7 @@ All notable release changes are documented here.
 - 557 passing automated tests.
 - 69 passing subtests.
 - 19 additional automated tests compared with v0.8.0.
-- Release preparation CI verification pending.
+- [Release preparation CI run #13 passed](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52580647594).
 
 ### Known limitations
 
