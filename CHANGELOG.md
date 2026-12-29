@@ -2,6 +2,30 @@
 
 All notable release changes are documented here.
 
+## v0.7.0 — Mad Hatter HTTP Transport Security
+
+### Added
+
+- Absolute HTTP request reception deadlines.
+- Monotonic clock and deadline-aware socket reads.
+- Configurable HTTP timeout and deadline CLI options.
+- Positive finite timeout validation.
+- Real loopback socket regression tests.
+
+### Validation
+
+- 504 passing automated tests.
+- 31 passing subtests.
+- 28 additional tests compared with v0.6.0.
+- Zero observed regression failures in local validation.
+- Remote CI verification pending.
+
+### Known limitations
+
+- Reception deadlines do not limit GraphQL execution.
+- Reception deadlines do not limit response writing.
+- Intended for local defensive education, not production deployment.
+
 ## v0.6.0 — Mad Hatter Session Lifecycle Security
 
 ### Added
@@ -38,7 +62,7 @@ All notable release changes are documented here.
 - Expiration cleanup is explicit.
 - Revocation does not cancel previously authorized in-flight requests.
 - Intended for local defensive education, not production deployment.
-- Remote CI verification pending.
+- GitHub Actions CI run #8 completed successfully.
 
 ## v0.5.1
 

@@ -4,17 +4,17 @@
 
 # SPOT GraphQL Security Lab
 
-### Mad Hatter Edition · v0.6.0
+### Mad Hatter Edition · v0.7.0
 
 **Defensive API security engineering, built around reproducible evidence.**
 
 Python 3.12 · GraphQL · SQLite · pytest · GitHub Actions
 
-[Release history](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases) · [Test evidence](evidence/v0.6.0-regression-tests.txt) · [CI workflow](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions) · [Author](https://github.com/Nutnasty88)
+[Release history](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases) · [Test evidence](evidence/v0.7.0-regression-tests.txt) · [CI workflow](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions) · [Author](https://github.com/Nutnasty88)
 
-| Automated tests | Additional subtests | v0.5.0 CI |
+| Automated tests | Additional subtests | v0.7.0 CI |
 | :---: | :---: | :---: |
-| **476 passed** | **21 passed** | [**Successful**](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52199541641) |
+| **504 passed** | **31 passed** | Pending |
 
 </div>
 
@@ -32,7 +32,7 @@ Developed by **Jason Schlagel (Nutnasty88)**.
 | --- | --- |
 | Identity and sessions | Cryptographically random tokens, hashed storage, expiration, rotation, account-wide revocation, session inventory, configurable session limits and HTTP bearer-token authentication |
 | Authorization | Server-side checks, deny-by-default role permissions, record ownership, visibility and mutation authorization |
-| Request handling | HTTP request validation, bounded GraphQL resource budgets, configurable socket inactivity timeout and sanitized errors |
+| Request handling | HTTP request validation, bounded GraphQL resource budgets, configurable socket inactivity timeout, absolute reception deadlines and sanitized errors |
 | Data integrity | Input validation, optional SQLite storage, parameterized database operations, constraints and cross-process persistence |
 | Audit and reporting | Data-minimized structured security events, validated aggregation, offline dashboards and trusted-manifest snapshot verification |
 | Quality assurance | Automated regression tests, recorded evidence, release checksums and continuous integration |
@@ -55,7 +55,19 @@ flowchart TD
 
 The report pipeline operates on an existing local audit snapshot; it is not a live monitoring service.
 
-## Latest milestone: v0.6.0 session lifecycle security
+## Latest milestone: v0.7.0 HTTP transport security hardening
+
+- Absolute HTTP request reception deadlines.
+- Monotonic clock and deadline-aware socket reads.
+- Configurable CLI timeout options.
+- Positive finite timeout validation.
+- Real loopback socket regression testing.
+- [20 consecutive successful stability runs](evidence/v0.7.0-deadline-stability.txt), covering 300 deadline test executions.
+- 504 passing tests and 31 passing subtests.
+- 28 additional tests compared with v0.6.0.
+- Remote CI verification pending.
+
+## Previous milestone: v0.6.0 session lifecycle security
 
 - Thread-safe session management.
 - Explicit expired-session cleanup.
@@ -66,7 +78,7 @@ The report pipeline operates on an existing local audit snapshot; it is not a li
 - Security Core integration validation.
 - 45 additional automated tests compared with v0.5.1.
 - 476 passing tests and 21 passing subtests locally.
-- Remote CI verification pending.
+- [GitHub Actions CI run #8 passed](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/actions/runs/52369454160).
 
 The new lifecycle operations are internal session-manager methods.
 Sessions remain in memory, and limits apply per manager instance.
@@ -135,6 +147,11 @@ Both modes remain bound to localhost.
 | Mad Hatter v0.3.0 | 233 | — |
 | [v0.4.0](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases/tag/v0.4.0) | 338 | 21 |
 | [v0.5.0](https://github.com/Nutnasty88/SPOT-GraphQL-Security-Lab/releases/tag/v0.5.0) | 431 | 21 |
+| v0.5.1 | 431 | 21 |
+| v0.6.0 | 476 | 21 |
+| v0.7.0 | 504 | 31 |
+
+The v0.7.0 regression checkpoint contains 504 automated tests and 31 subtests. See [recorded regression evidence](evidence/v0.7.0-regression-tests.txt).
 
 The v0.6.0 local regression checkpoint contains 476 automated tests and 21 subtests. See [recorded regression evidence](evidence/v0.6.0-regression-tests.txt).
 
@@ -308,7 +325,7 @@ to apply independently of role permissions.
 
 - Synthetic accounts, in-memory sessions and friendship relationships, and no production identity provider or public session-issuance endpoint.
 - No database encryption or schema migration framework.
-- Broader HTTP protocol validation, total request deadlines and advanced resource accounting remain incomplete.
+- Reception deadlines do not limit GraphQL execution or response writing. Broader HTTP validation and resource accounting remain incomplete.
 - Audit logs are not automatically persisted or protected from tampering at creation time.
 - Reports and manifests are not encrypted; unsigned manifests require independent trust.
 - This project is intended for local defensive education, not production deployment.
