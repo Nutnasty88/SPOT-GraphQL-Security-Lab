@@ -1,3 +1,15 @@
+MAX_RESOLVER_CALLS = 32
+
+
+def validate_query_budget_limit(value):
+    if (
+        type(value) is not int
+        or not 1 <= value <= MAX_RESOLVER_CALLS
+    ):
+        raise ValueError('Invalid query resolver budget')
+    return value
+
+
 class ResolverBudgetExceeded(RuntimeError):
     """The request has exhausted its resolver budget."""
 

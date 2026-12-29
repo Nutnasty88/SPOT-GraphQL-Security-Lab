@@ -10,6 +10,10 @@ import argparse
 import io
 import time
 from request_deadline import DeadlineSocketReader
+from execution_budget import (
+    MAX_RESOLVER_CALLS,
+    validate_query_budget_limit
+)
 
 DEFAULT_CONNECTION_TIMEOUT = 5.0
 DEFAULT_REQUEST_DEADLINE = 10.0
@@ -166,7 +170,8 @@ class Handler(BaseHTTPRequestHandler):
             result = execute_query(
                 self.server.core,
                 query,
-                token
+                token,
+                max_resolver_calls=self.server.max_resolver_calls
             )
 
             self.send_json_response(200, result)
@@ -179,7 +184,8 @@ def create_server(
     core=None,
     connection_timeout=DEFAULT_CONNECTION_TIMEOUT,
     database_path=None,
-    request_deadline=DEFAULT_REQUEST_DEADLINE
+    request_deadline=DEFAULT_REQUEST_DEADLINE,
+    max_resolver_calls=MAX_RESOLVER_CALLS
 ):
     if (
         isinstance(connection_timeout, bool)
@@ -196,6 +202,8 @@ def create_server(
     ):
         raise ValueError("Invalid request deadline")
 
+    validate_query_budget_limit(max_resolver_calls)
+
     if core is not None and database_path is not None:
         raise ValueError(
             "Specify either core or database_path, not both"
@@ -211,6 +219,7 @@ def create_server(
 
         server.connection_timeout = connection_timeout
         server.request_deadline = request_deadline
+        server.max_resolver_calls = max_resolver_calls
         server.core = SecurityCore() if core is None else core
         return server
 
@@ -248,7 +257,19 @@ def main(argv=None):
         help="Absolute request reception deadline in seconds"
     )
 
+    parser.add_argument(
+        '--max-resolver-calls',
+        type=int,
+        default=MAX_RESOLVER_CALLS,
+        help='Maximum resolver calls per query (1-32)'
+    )
+
     args = parser.parse_args(argv)
+
+    try:
+        validate_query_budget_limit(args.max_resolver_calls)
+    except ValueError as error:
+        parser.error(str(error))
 
     for value in (
         args.connection_timeout,
@@ -262,7 +283,8 @@ def main(argv=None):
         port=args.port,
         database_path=args.database,
         connection_timeout=args.connection_timeout,
-        request_deadline=args.request_deadline
+        request_deadline=args.request_deadline,
+        max_resolver_calls=args.max_resolver_calls
     ) as server:
         print(
             f"SPOT GraphQL Lab: "

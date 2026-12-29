@@ -107,7 +107,8 @@ class ServerConfigurationTests(unittest.TestCase):
             port=8766,
             database_path=None,
             connection_timeout=5.0,
-            request_deadline=10.0
+            request_deadline=10.0,
+            max_resolver_calls=32
         )
 
         self.assertIn("Storage mode: in-memory", output)
@@ -124,7 +125,8 @@ class ServerConfigurationTests(unittest.TestCase):
             port=8767,
             database_path=database,
             connection_timeout=5.0,
-            request_deadline=10.0
+            request_deadline=10.0,
+            max_resolver_calls=32
         )
 
         self.assertIn("Storage mode: SQLite", output)
@@ -139,7 +141,8 @@ class ServerConfigurationTests(unittest.TestCase):
             port=8766,
             database_path=None,
             connection_timeout=2.5,
-            request_deadline=7.5
+            request_deadline=7.5,
+            max_resolver_calls=32
         )
 
     def test_cli_invalid_timeouts_rejected(self):

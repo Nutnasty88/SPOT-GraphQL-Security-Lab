@@ -8,10 +8,10 @@ from graphql import (
 from query_limits import prepare_document
 from execution_budget import (
     ResolverBudget,
-    ResolverBudgetMiddleware
+    ResolverBudgetMiddleware,
+    MAX_RESOLVER_CALLS,
+    validate_query_budget_limit
 )
-
-MAX_RESOLVER_CALLS = 32
 from graphql_errors import SafeGraphQLError, sanitize_result
 from audit_log import record_event, record_error
 
@@ -109,7 +109,13 @@ schema.query_type.fields["me"].resolve = resolve_me
 schema.query_type.fields["record"].resolve = resolve_record
 
 
-def execute_query(core, query, token=None):
+def execute_query(
+    core, query, token=None, *, max_resolver_calls=None
+):
+    limit = validate_query_budget_limit(
+        MAX_RESOLVER_CALLS if max_resolver_calls is None
+        else max_resolver_calls
+    )
     try:
         document = prepare_document(query)
     except (GraphQLError, RecursionError, UnicodeError):
@@ -130,7 +136,7 @@ def execute_query(core, query, token=None):
     middleware = None
 
     if operation.operation.value == "query":
-        budget = ResolverBudget(MAX_RESOLVER_CALLS)
+        budget = ResolverBudget(limit)
         middleware = [ResolverBudgetMiddleware(budget)]
 
     result = execute_sync(
