@@ -94,3 +94,46 @@ def test_incomplete_request_deadline(
 
     finally:
         connection.close()
+
+
+
+def test_incremental_reception_cannot_extend_deadline(
+    running_server
+):
+    import select
+    import time
+
+    port = running_server.server_address[1]
+    progress = 0
+
+    with patch("server.execute_query") as execute:
+        with socket.create_connection(
+            ("127.0.0.1", port), timeout=2
+        ) as client:
+            client.sendall(b"POST /graph")
+
+            limit = time.monotonic() + 2.0
+            closed = False
+
+            while time.monotonic() < limit:
+                readable, _, _ = select.select(
+                    [client], [], [], 0.05
+                )
+
+                try:
+                    if readable:
+                        assert client.recv(4096) == b""
+                        closed = True
+                        break
+
+                    client.sendall(b"x")
+                    progress += 1
+
+                except (BrokenPipeError, ConnectionResetError):
+                    closed = True
+                    break
+
+            assert progress >= 2
+            assert closed, "Absolute deadline was not enforced"
+
+        execute.assert_not_called()
