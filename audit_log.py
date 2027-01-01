@@ -7,18 +7,18 @@ from datetime import datetime, timezone
 
 logger = logging.getLogger("spot.security.audit")
 
-EVENTS = {
+EVENTS = frozenset({
     "profile_access",
     "record_read",
     "visibility_change",
     "mutation_preflight"
-}
+})
 
-OUTCOMES = {
+OUTCOMES = frozenset({
     "allowed",
     "denied",
     "rejected"
-}
+})
 
 
 def record_event(event, outcome, reference=None):
