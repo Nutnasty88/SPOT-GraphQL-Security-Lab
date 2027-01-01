@@ -22,10 +22,10 @@ OUTCOMES = frozenset({
 
 
 def record_event(event, outcome, reference=None):
-    if event not in EVENTS:
+    if not isinstance(event, str) or event not in EVENTS:
         raise ValueError("Unsupported audit event")
 
-    if outcome not in OUTCOMES:
+    if not isinstance(outcome, str) or outcome not in OUTCOMES:
         raise ValueError("Unsupported audit outcome")
 
     entry = {
